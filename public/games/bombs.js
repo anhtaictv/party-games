@@ -10,12 +10,28 @@ function blocked(s, x, y, r = 11) {
   for (const [dx, dy] of [[-r, -r], [r, -r], [-r, r], [r, r]]) { const cx = Math.floor((x + dx) / C), cy = Math.floor((y + dy) / C); if (solid(s, cx, cy)) return true; }
   return false;
 }
+// bị góc cột chặn thì tự trượt vào giữa làn còn trống phía trước, không kẹt khi cần lệch vài px
+function slide(s, p, ax, v, dt, r = 11) {
+  const bx = ax === 'x' ? 'y' : 'x', dir = Math.sign(v), step = Math.abs(v) * dt;
+  const ahead = Math.floor((p[ax] + dir * (r + 1)) / C);
+  let best = null;
+  for (const c of new Set([Math.floor((p[bx] - r) / C), Math.floor((p[bx] + r) / C)])) {
+    const free = ax === 'x' ? !solid(s, ahead, c) : !solid(s, c, ahead);
+    if (free && (best === null || Math.abs(mid(c) - p[bx]) < Math.abs(mid(best) - p[bx]))) best = c;
+  }
+  if (best === null) return;
+  const d = mid(best) - p[bx], n = p[bx] + Math.sign(d) * Math.min(step, Math.abs(d));
+  if (ax === 'x' ? !blocked(s, p.x, n, r) : !blocked(s, n, p.y, r)) p[bx] = n;
+}
 function gridWalk(s, p, dt, speed) {
-  const nx = p.x + (p.in.dx * speed + p.kx) * dt, ny = p.y + (p.in.dy * speed + p.ky) * dt;
-  if (!blocked(s, nx, p.y)) p.x = nx;
-  if (!blocked(s, p.x, ny)) p.y = ny;
+  const vx = p.in.dx * speed + p.kx, vy = p.in.dy * speed + p.ky;
+  const nx = p.x + vx * dt;
+  if (!blocked(s, nx, p.y)) p.x = nx; else if (Math.abs(p.in.dx) > 0.3) slide(s, p, 'x', vx, dt);
+  const ny = p.y + vy * dt; // tính sau bước x, vì slide có thể đã đổi p.y
+  if (!blocked(s, p.x, ny)) p.y = ny; else if (Math.abs(p.in.dy) > 0.3) slide(s, p, 'y', vy, dt);
   const k = Math.exp(-6 * dt); p.kx *= k; p.ky *= k;
 }
+export const _test = { gridWalk };
 // ô bị lửa của một quả bom quét qua
 function blast(s, b) {
   const out = [[b.cx, b.cy]];

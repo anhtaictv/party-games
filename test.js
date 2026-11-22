@@ -29,5 +29,14 @@ for (const g of Object.values(games)) {
     } catch (e) { bad++; console.log(`✖ ${g.meta.id} (${n} người):`, e.stack.split('\n').slice(0, 3).join(' | ')); }
   }
 }
+// bom: lệch làn 14px vẫn phải đi qua được góc cột (trước đây bị kẹt)
+{
+  const { _test } = await import('./public/games/bombs.js');
+  for (const [x, y, dx, dy, ok] of [[20, 34, 1, 0, p => p.x > 60], [34, 20, 0, 1, p => p.y > 60], [20, 46, 1, 0, p => p.x > 60]]) {
+    const p = { x, y, kx: 0, ky: 0, in: { dx, dy } };
+    for (let t = 0; t < 1.5; t += 1 / 30) _test.gridWalk({}, p, 1 / 30, 120);
+    if (!ok(p)) { bad++; console.log('✖ bom kẹt góc cột', x, y, dx, dy, '→', p.x | 0, p.y | 0); }
+  }
+}
 console.log(bad ? `${bad} lỗi` : `OK, ${Object.keys(games).length} game`);
 process.exit(bad ? 1 : 0);
