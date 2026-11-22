@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#1b1f3b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
 <title>Party Phone</title>
@@ -42,12 +43,12 @@
   #players li button { margin-left: auto; padding: 4px 10px; }
   #roomCode { font-size: 48px; letter-spacing: 6px; font-weight: 800; text-align: center; }
 
-  #play { position: fixed; inset: 0; display: flex; flex-direction: column; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #play { position: fixed; inset: 0; display: flex; flex-direction: column; padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); background: #12152b; touch-action: none; user-select: none; -webkit-user-select: none; }
   #top { position: relative; flex: 1 1 60%; }
   #cv { width: 100%; height: 100%; display: block; }
   #quit, #mute { position: absolute; right: 8px; bottom: 8px; padding: 6px 12px; background: #0008; box-shadow: none; }
   #mute { right: auto; left: 8px; }
-  #pad { flex: 0 0 38%; background: linear-gradient(#151937, #0a0c1d); border-top: 1px solid #ffffff14; display: flex; align-items: center; justify-content: space-around; padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); position: relative; }
+  #pad { flex: 0 0 auto; min-height: 215px; background: linear-gradient(#151937, #0a0c1d); border-top: 1px solid #ffffff14; display: flex; align-items: center; justify-content: space-around; padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); position: relative; }
   #help { position: absolute; top: 6px; left: 0; right: 0; text-align: center; font-size: 12px; opacity: .6; }
   #stick { width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle, #1a1e40 40%, #262b57); box-shadow: inset 0 4px 12px #0008, 0 0 0 2px #ffffff10; display: grid; place-items: center; touch-action: none; }
   #knob { width: 64px; height: 64px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #8a93e6, #4b5394 70%); box-shadow: 0 6px 12px #0009; pointer-events: none; transition: transform .06s; }
@@ -56,6 +57,17 @@
   .pbtn { width: 72px; height: 72px; border-radius: 50%; font-size: 24px; font-weight: 900; touch-action: none; text-shadow: 0 2px 0 #0004;
     background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--c) 60%, #fff), var(--c) 60%); box-shadow: 0 5px 0 color-mix(in srgb, var(--c) 55%, #000), 0 8px 14px #0008; }
   .pbtn:active { transform: translateY(4px); box-shadow: 0 1px 0 color-mix(in srgb, var(--c) 55%, #000), 0 3px 6px #0008; filter: brightness(1.15); }
+  /* màn ngang (máy tính bảng, máy tính, điện thoại xoay ngang): game full màn, cần và nút nổi hai bên */
+  @media (orientation: landscape) {
+    #pad { position: absolute; left: 0; right: 0; bottom: 0; background: none; border: 0; pointer-events: none;
+      justify-content: space-between; align-items: flex-end; padding: 0 calc(18px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left)); }
+    #stick, #btns { pointer-events: auto; opacity: .85; }
+    /* chữ hướng dẫn và nút 🔊/Thoát dời lên hai bên mép trên, không đè lên sân */
+    #help { top: 34px; left: calc(14px + env(safe-area-inset-left)); right: auto; width: 24%; text-align: left; }
+    #quit, #mute { top: 30px; bottom: auto; }
+    #mute { left: auto; right: calc(96px + env(safe-area-inset-right)); } #quit { right: calc(14px + env(safe-area-inset-right)); }
+  }
+  #iosHint { font-size: 13px; padding: 8px 12px; border-radius: 12px; background: #3fa7ff22; outline: 1px solid #3fa7ff55; }
   .pbtn.A { --c: #5ad17a; } .pbtn.B { --c: #ff5a5f; } .pbtn.X { --c: #3fa7ff; } .pbtn.Y { --c: #ffc93c; color: #222; }
 </style>
 </head>
@@ -64,6 +76,7 @@
   <h1>Party Phone</h1>
   <div class="sub"><span id="ngames"></span> game · chơi với máy hoặc cùng bạn bè</div>
   <div id="online" class="sub"></div>
+  <div id="iosHint" hidden>📱 Chơi toàn màn hình trên iPhone: bấm nút <b>Chia sẻ</b> ⬆️ rồi chọn <b>Thêm vào MH chính</b>, sau đó mở từ biểu tượng đó.</div>
   <input id="name" placeholder="Tên của bạn" maxlength="12">
   <input id="search" placeholder="🔍 Tìm game…">
   <div id="games"></div>

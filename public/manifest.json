@@ -1,9 +1,10 @@
 {
   "name": "Party Phone",
   "short_name": "Party",
-  "start_url": "/",
-  "display": "standalone",
-  "orientation": "portrait",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
   "background_color": "#12152b",
   "theme_color": "#1b1f3b",
   "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]

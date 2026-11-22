@@ -15,6 +15,14 @@ const myName = () => (localStorage.name = $('name').value.trim().slice(0, 12)); 
 // chặn chạm đúp / chụm 2 ngón phóng to (Safari iOS bỏ qua user-scalable=no)
 for (const ev of ['gesturestart', 'dblclick']) document.addEventListener(ev, e => e.preventDefault(), { passive: false });
 
+// toàn màn hình: Android/máy tính dùng Fullscreen API (cần người chạm); iPhone không có, gợi ý thêm vào màn hình chính
+function full() {
+  const el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen;
+  if (!document.fullscreenElement && !document.webkitFullscreenElement && req) req.call(el, { navigationUI: 'hide' })?.catch?.(() => {});
+}
+$('iosHint').hidden = !(/iP(hone|od)/.test(navigator.userAgent) && !navigator.standalone);
+$('play').addEventListener('pointerdown', full);
+
 let session = null; // { game, state, me, local, ws }
 
 // ---------- Menu ----------
@@ -64,6 +72,7 @@ $('search').oninput = () => {
 $('joinBtn').onclick = () => connect({ t: 'join', code: $('code').value.trim() });
 
 function playLocal(g) {
+  full();
   const players = [{ id: 'me', name: myName() || 'Bạn', color: COLORS[0] }];
   for (let i = 1; i < g.meta.max; i++) players.push({ id: 'bot' + i, name: 'Máy ' + i, color: COLORS[i] });
   session = { game: g, local: true, me: 'me', state: g.init(players) };
@@ -84,6 +93,7 @@ $('ngames').textContent = Object.keys(games).length;
 })();
 
 function connect(first) {
+  full();
   $('msg').textContent = '';
   // chơi online phải có tên, không thì mọi người đều hiện tên mặc định
   if (!myName()) {
