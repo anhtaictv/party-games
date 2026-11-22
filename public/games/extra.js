@@ -7,7 +7,7 @@ const corner = i => ({ x: CORN[i][0], y: CORN[i][1] });
 const D4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 const setc = (str, i, ch) => str.slice(0, i) + ch + str.slice(i + 1);
 // sương tối: chỉ chừa vòng sáng quanh người xem
-function fog(ctx, s, me, r, c = '#000000ea') {
+export function fog(ctx, s, me, r, c = '#000000ea') {
   const p = K.byId(s, me);
   if (!p || s.phase !== 'play') return;
   ctx.save(); ctx.beginPath(); ctx.rect(-50, -50, F + 100, F + 100);
