@@ -184,6 +184,7 @@ function setupButtons(list) {
   $('btns').replaceChildren(...list.map(k => {
     const b = document.createElement('button');
     b.className = 'pbtn ' + k; b.textContent = k;
+    if (PC) b.insertAdjacentHTML('beforeend', `<small>${KEY_NAME[k]}</small>`);
     const key = k.toLowerCase();
     b.onpointerdown = e => { b.setPointerCapture(e.pointerId); input[key] = latch[key] = true; navigator.vibrate?.(15); sfx('tap'); };
     b.onpointerup = b.onpointercancel = () => (input[key] = false);
@@ -194,8 +195,12 @@ function setupButtons(list) {
 // Bàn phím để thử trên máy tính: mũi tên/WASD, Space hoặc K = B, J = A, L = X, I = Y
 const keys = new Set();
 const BTN_KEYS = { a: ['KeyJ'], b: ['Space', 'KeyK'], x: ['KeyL'], y: ['KeyI'] };
+// máy tính (chuột): hiện tên phím trên nút và dòng hướng dẫn bàn phím
+const PC = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const KEY_NAME = { A: 'J', B: 'Space', X: 'L', Y: 'I' };
 function syncKeys(e) {
   if ($('play').hidden) return;
+  if (e.code === 'Escape' && e.type === 'keydown') return $('quit').click();
   e.type === 'keydown' ? keys.add(e.code) : keys.delete(e.code);
   const kx = (keys.has('ArrowRight') || keys.has('KeyD')) - (keys.has('ArrowLeft') || keys.has('KeyA'));
   const ky = (keys.has('ArrowDown') || keys.has('KeyS')) - (keys.has('ArrowUp') || keys.has('KeyW'));
@@ -205,6 +210,8 @@ function syncKeys(e) {
 }
 addEventListener('keydown', syncKeys);
 addEventListener('keyup', syncKeys);
+// chuyển cửa sổ khi đang giữ phím thì trình duyệt không báo nhả phím: xoá hết để nhân vật không tự chạy
+addEventListener('blur', () => { keys.clear(); input.dx = input.dy = 0; for (const k in BTN_KEYS) input[k] = false; });
 
 // ---------- Vòng lặp game ----------
 const cv = $('cv'), ctx = cv.getContext('2d');
@@ -221,7 +228,7 @@ function startGame() {
   fit();
   fxReset();
   setupButtons(session.game.meta.buttons);
-  $('help').textContent = session.game.meta.help;
+  $('help').textContent = (PC ? '⌨️ WASD / mũi tên để đi · Esc thoát · ' : '') + session.game.meta.help;
   last = 0;
   requestAnimationFrame(frame);
 }

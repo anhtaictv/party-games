@@ -59,15 +59,16 @@
   .pbtn:active { transform: translateY(4px); box-shadow: 0 1px 0 color-mix(in srgb, var(--c) 55%, #000), 0 3px 6px #0008; filter: brightness(1.15); }
   /* màn ngang (máy tính bảng, máy tính, điện thoại xoay ngang): game full màn, cần và nút nổi hai bên */
   @media (orientation: landscape) {
-    #pad { position: absolute; left: 0; right: 0; bottom: 0; background: none; border: 0; pointer-events: none;
+    #pad { position: absolute; inset: 0; background: none; border: 0; pointer-events: none;
       justify-content: space-between; align-items: flex-end; padding: 0 calc(18px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left)); }
     #stick, #btns { pointer-events: auto; opacity: .85; }
     /* chữ hướng dẫn và nút 🔊/Thoát dời lên hai bên mép trên, không đè lên sân */
-    #help { top: 34px; left: calc(14px + env(safe-area-inset-left)); right: auto; width: 24%; text-align: left; }
+    #help { top: 34px; left: calc(14px + env(safe-area-inset-left)); right: auto; width: max(110px, calc((100vw - 100vh) / 2 - 20px)); text-align: left; }
     #quit, #mute { top: 30px; bottom: auto; }
     #mute { left: auto; right: calc(96px + env(safe-area-inset-right)); } #quit { right: calc(14px + env(safe-area-inset-right)); }
   }
   #iosHint { font-size: 13px; padding: 8px 12px; border-radius: 12px; background: #3fa7ff22; outline: 1px solid #3fa7ff55; }
+  .pbtn small { display: block; font-size: 10px; font-weight: 700; opacity: .8; margin-top: -4px; }
   .pbtn.A { --c: #5ad17a; } .pbtn.B { --c: #ff5a5f; } .pbtn.X { --c: #3fa7ff; } .pbtn.Y { --c: #ffc93c; color: #222; }
 </style>
 </head>
