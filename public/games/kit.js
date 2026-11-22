@@ -157,7 +157,7 @@ function drawParts(ctx) {
   ctx.restore();
 }
 // ---------- Âm thanh: tự sinh bằng WebAudio, không cần file; trên Node (server/test) thì im ----------
-let ac = null, master = null;
+let ac = null, master = null, musicBus = null;
 const lastPlay = {};
 export const sound = { on: globalThis.localStorage?.sound !== '0', quiet: false };
 export function setSound(on) { sound.on = on; try { localStorage.sound = on ? '1' : '0'; } catch {} }
@@ -165,40 +165,62 @@ export function setSound(on) { sound.on = on; try { localStorage.sound = on ? '1
 export function unlockAudio() {
   const AC = globalThis.AudioContext || globalThis.webkitAudioContext;
   if (!AC) return;
-  if (!ac) { ac = new AC(); master = ac.createGain(); master.gain.value = 0.35; master.connect(ac.destination); }
+  if (!ac) {
+    ac = new AC();
+    // tiếng hiệu ứng + nhạc -> bộ nén (to đều, không rè) -> loa; thêm chút tiếng vọng cho đầy tiếng
+    const comp = ac.createDynamicsCompressor();
+    comp.threshold.value = -16; comp.ratio.value = 4; comp.connect(ac.destination);
+    master = ac.createGain(); master.gain.value = 0.35; master.connect(comp);
+    const echo = ac.createDelay(), fb = ac.createGain(), wet = ac.createGain();
+    echo.delayTime.value = 0.14; fb.gain.value = 0.22; wet.gain.value = 0.18;
+    master.connect(echo); echo.connect(fb); fb.connect(echo); echo.connect(wet); wet.connect(comp);
+    musicBus = ac.createGain(); musicBus.gain.value = 0; musicBus.connect(comp);
+    setInterval(schedule, 25);
+  }
   if (ac.state === 'suspended') ac.resume();
 }
-function env(vol, dur, delay) {
-  const g = ac.createGain(), t = ac.currentTime + delay;
+function env(vol, dur, delay, out = master, at = null) {
+  const g = ac.createGain(), t = at ?? ac.currentTime + delay;
   g.gain.setValueAtTime(0.0001, t);
   g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  g.connect(master);
+  g.connect(out);
   return [g, t];
 }
-function tone(f0, f1, dur, type = 'square', vol = 0.4, delay = 0) {
-  const [g, t] = env(vol, dur, delay), o = ac.createOscillator();
+// lp: lọc bớt tiếng chói (cho kèn trombone, bass)
+function tone(f0, f1, dur, type = 'square', vol = 0.4, delay = 0, out = master, at = null, lp = 0) {
+  const [g, t] = env(vol, dur, delay, out, at), o = ac.createOscillator();
   o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
-  o.connect(g); o.start(t); o.stop(t + dur + 0.02);
+  if (lp) { const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = lp; o.connect(f); f.connect(g); } else o.connect(g);
+  o.start(t); o.stop(t + dur + 0.02);
 }
 let noiseBuf = null;
-function noise(dur, vol = 0.4, freq = 1000, delay = 0) {
+function noise(dur, vol = 0.4, freq = 1000, delay = 0, out = master, at = null, type = 'lowpass') {
   if (!noiseBuf) { noiseBuf = ac.createBuffer(1, ac.sampleRate * 0.5, ac.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
-  const [g, t] = env(vol, dur, delay), src = ac.createBufferSource(), f = ac.createBiquadFilter();
-  src.buffer = noiseBuf; f.type = 'lowpass'; f.frequency.value = freq;
+  const [g, t] = env(vol, dur, delay, out, at), src = ac.createBufferSource(), f = ac.createBiquadFilter();
+  src.buffer = noiseBuf; f.type = type; f.frequency.value = freq;
   src.connect(f); f.connect(g); src.start(t); src.stop(t + dur + 0.02);
 }
+const hz = m => 440 * 2 ** ((m - 69) / 12);
 const SFX = {
-  tap: () => tone(1100, 800, 0.04, 'square', 0.1),
-  jump: () => tone(280, 720, 0.13, 'square', 0.18),
-  land: () => noise(0.07, 0.25, 500),
+  tap: () => tone(900, 1400, 0.05, 'sine', 0.25),
+  jump: () => { tone(300, 760, 0.14, 'triangle', 0.3); tone(600, 1500, 0.1, 'square', 0.06); },
+  land: () => { noise(0.07, 0.2, 400); tone(140, 70, 0.08, 'sine', 0.3); },
   punch: () => { noise(0.08, 0.35, 2600); tone(180, 90, 0.08, 'triangle', 0.3); },
-  hit: () => { noise(0.14, 0.55, 1400); tone(240, 70, 0.18, 'square', 0.3); },
-  ko: () => { noise(0.4, 0.6, 700); tone(320, 40, 0.5, 'sawtooth', 0.3); },
-  tick: () => tone(660, 660, 0.09, 'square', 0.22),
-  go: () => { tone(880, 880, 0.1, 'square', 0.25); tone(1320, 1320, 0.3, 'square', 0.25, 0.1); },
-  win: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, f, i === 3 ? 0.45 : 0.16, 'triangle', 0.5, i * 0.11)),
-  lose: () => [392, 330, 262].forEach((f, i) => tone(f, f * 0.97, i === 2 ? 0.4 : 0.18, 'triangle', 0.4, i * 0.16)),
+  hit: () => { noise(0.14, 0.5, 1400); tone(420, 90, 0.2, 'square', 0.22); },
+  ko: () => { noise(0.4, 0.5, 700); tone(520, 50, 0.55, 'sawtooth', 0.25, 0, master, null, 1800); },
+  tick: () => tone(660, 660, 0.09, 'triangle', 0.35),
+  go: () => { tone(880, 880, 0.1, 'square', 0.2); tone(1320, 1320, 0.35, 'square', 0.2, 0.1); tone(1760, 1760, 0.3, 'triangle', 0.15, 0.1); },
+  // kèn chiến thắng: rải hợp âm rồi ngân cả hợp âm
+  win: () => {
+    [60, 64, 67, 72].forEach((m, i) => tone(hz(m + 12), hz(m + 12), 0.14, 'square', 0.18, i * 0.09));
+    [72, 76, 79, 84].forEach(m => tone(hz(m), hz(m), 0.7, 'triangle', 0.22, 0.38));
+  },
+  // kèn trombone "wah wah wah waaah" cho vui
+  lose: () => {
+    for (const [m, d] of [[62, 0], [61, 0.32], [60, 0.64]]) tone(hz(m - 12), hz(m - 12.4), 0.28, 'sawtooth', 0.32, d, master, null, 900);
+    tone(hz(47), hz(44), 0.9, 'sawtooth', 0.32, 0.96, master, null, 700);
+  },
 };
 // game nào muốn tiếng riêng cũng gọi được: K.sfx('hit')
 export function sfx(name) {
@@ -207,6 +229,47 @@ export function sfx(name) {
   if (n - (lastPlay[name] ?? -1) < 0.07) return; // nhiều người trúng cùng lúc thì chỉ kêu một lần
   lastPlay[name] = n;
   SFX[name]?.();
+}
+
+// ---------- Nhạc nền: tự sáng tác, phát bằng bộ hẹn giờ nhìn trước (không lệch nhịp) ----------
+// 8 ô nhịp x 8 nốt móc đơn, vòng hợp âm C - Am - F - G; số = nửa cung tính từ C5, null = nghỉ
+const _ = null;
+const MELODY = [
+  [7, _, 4, _, 7, 9, 7, _], [4, _, 0, _, 4, 7, 4, _], [5, _, 9, _, 12, _, 9, 7], [7, _, 11, _, 14, 12, 11, 7],
+  [12, _, _, 7, 12, 14, 16, _], [14, 12, 9, _, 12, _, 9, _], [9, _, 12, 9, 5, _, 9, _], [7, 9, 11, 14, _, 12, _, _],
+];
+const ROOTS = [48, 45, 41, 43, 48, 45, 41, 43]; // C3 A2 F2 G2
+const CHORD = r => (r === 45 ? [57, 60, 64] : r === 41 ? [53, 57, 60] : r === 43 ? [55, 59, 62] : [55, 60, 64]);
+const STEP = 60 / 128 / 2;
+export const music = { on: globalThis.localStorage?.music !== '0', mode: null, step: 0, next: 0, loop: 0 };
+export function setMusic(on) { music.on = on; try { localStorage.music = on ? '1' : '0'; } catch {} }
+// 'menu' = nhỏ, không trống · 'play' = đủ dàn · null = tắt
+export const musicMode = mode => { music.mode = mode; };
+function playStep(i, t) {
+  const bar = i >> 3, k = i & 7, root = ROOTS[bar], full = music.mode === 'play', out = musicBus;
+  // bass nhảy quãng tám
+  tone(hz(root + (k % 2 ? 12 : 0)), hz(root + (k % 2 ? 12 : 0)), STEP * 0.9, 'triangle', 0.55, 0, out, t, 900);
+  // hợp âm đánh phách (umm-PA)
+  if (k % 2) for (const m of CHORD(root)) tone(hz(m), hz(m), STEP * 0.5, 'square', 0.05, 0, out, t, 2500);
+  const m = MELODY[bar][k];
+  if (m !== null) tone(hz(72 + m), hz(72 + m), STEP * 1.6, music.loop % 2 ? 'triangle' : 'square', music.loop % 2 ? 0.3 : 0.12, 0, out, t, 3200);
+  // vòng lẻ: thêm tiếng chuông lấp lánh rải hợp âm
+  if (music.loop % 2 && k % 2 === 0) tone(hz(CHORD(root)[(k >> 1) % 3] + 24), hz(CHORD(root)[(k >> 1) % 3] + 24), 0.12, 'sine', 0.08, 0, out, t);
+  if (!full) return;
+  if (k === 0 || k === 4 || (bar % 4 === 3 && k === 7)) tone(150, 45, 0.18, 'sine', 0.9, 0, out, t); // trống cái
+  if (k === 2 || k === 6) noise(0.12, 0.35, 1800, 0, out, t, 'bandpass'); // vỗ tay
+  noise(0.03, k % 2 ? 0.12 : 0.06, 7000, 0, out, t, 'highpass'); // hi-hat
+}
+function schedule() {
+  const want = music.on && music.mode && !globalThis.document?.hidden && ac.state === 'running';
+  musicBus.gain.setTargetAtTime(want ? (music.mode === 'play' ? 0.3 : 0.16) : 0, ac.currentTime, 0.3);
+  if (!want) { music.step = 0; music.next = 0; return; }
+  if (music.next < ac.currentTime) music.next = ac.currentTime + 0.06;
+  while (music.next < ac.currentTime + 0.15) {
+    playStep(music.step, music.next);
+    music.next += STEP;
+    if (++music.step === 64) { music.step = 0; music.loop++; }
+  }
 }
 // sáng/tối màu hex: amt > 0 sáng hơn, < 0 tối hơn
 export function shade(c, amt) {

@@ -1,6 +1,6 @@
 {
-  "name": "Party Phone",
-  "short_name": "Party",
+  "name": "Party Games",
+  "short_name": "Party Games",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",

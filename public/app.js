@@ -1,12 +1,13 @@
 import { games } from './games/index.js';
-import { fxReset, sound, setSound, sfx, unlockAudio } from './games/kit.js';
+import { fxReset, sound, setSound, sfx, unlockAudio, music, setMusic, musicMode } from './games/kit.js';
 
 // trình duyệt chỉ cho phát tiếng sau khi người dùng chạm
 addEventListener('pointerdown', unlockAudio);
 addEventListener('keydown', unlockAudio);
 
 const $ = id => document.getElementById(id);
-const show = id => document.querySelectorAll('.screen, #play').forEach(e => (e.hidden = e.id !== id));
+const show = id => { document.querySelectorAll('.screen, #play').forEach(e => (e.hidden = e.id !== id)); musicMode(id === 'play' ? 'play' : 'menu'); };
+musicMode('menu');
 const COLORS = ['#ff5a5f', '#3fa7ff', '#ffc93c', '#5ad17a'];
 
 $('name').value = localStorage.name || '';
@@ -149,6 +150,10 @@ $('startBtn').onclick = () => session.out({ t: 'start' });
 const muteLabel = () => ($('mute').textContent = sound.on ? '🔊' : '🔇');
 muteLabel();
 $('mute').onclick = () => { setSound(!sound.on); muteLabel(); };
+// 🎵 bật/tắt nhạc nền, có ở cả trang chính và màn chơi
+const musicLabel = () => document.querySelectorAll('.musicBtn').forEach(b => { b.textContent = '🎵'; b.style.opacity = music.on ? 1 : 0.4; });
+musicLabel();
+document.querySelectorAll('.musicBtn').forEach(b => (b.onclick = () => { unlockAudio(); setMusic(!music.on); musicLabel(); }));
 $('leave').onclick = $('quit').onclick = () => {
   const s = session;
   session = null;
