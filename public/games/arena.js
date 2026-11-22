@@ -252,9 +252,23 @@ export const army = K.make(
     end: s => K.timeUp(s, 60, p => p.score),
     val: p => p.score,
     bot(s, p) {
+      const rivals = K.others(s, p);
+      const closest = n => Math.min(...rivals.map(q => Math.hypot(q.x - n.x, q.y - n.y)));
+      // vừa cướp xong thì chạy ra xa, không đứng xoắn vào đội người khác
+      if ((p.bf = (p.bf || 0) - 1 / 30) > 0) { const q = K.nearest(p, rivals); return q ? K.flee(p, q.x, q.y) : {}; }
       const free = s.npcs.filter(n => !n.owner);
-      const t = K.nearest(p, free.length ? free : s.npcs.filter(n => n.owner !== p.id));
-      return t ? K.go(p, t.x, t.y) : {};
+      if (free.length) {
+        // ưu tiên người xám mà mình tới trước, để các bot tản ra mỗi đứa một góc
+        const mine = free.filter(n => Math.hypot(n.x - p.x, n.y - p.y) < closest(n));
+        const t = K.nearest(p, mine.length ? mine : free);
+        return K.go(p, t.x, t.y);
+      }
+      // hết người xám: cướp lính cuối hàng của đội đông nhất (xa chủ, dễ lấy)
+      const top = rivals.reduce((a, q) => (q.score > (a?.score ?? -1) ? q : a), null);
+      const tail = top && s.npcs.filter(n => n.owner === top.id).sort((u, v) => v.k - u.k)[0];
+      if (!tail) return {};
+      if (Math.hypot(tail.x - p.x, tail.y - p.y) < 20) p.bf = 1.2;
+      return K.go(p, tail.x, tail.y);
     },
     floor: field('#4a6b3a'),
     under(ctx, s) { for (const n of s.npcs) { disc(ctx, n.x, n.y, 7, '#9aa0a6'); if (n.owner) ring(ctx, n.x, n.y, 8, K.byId(s, n.owner).color, 2.5); } },
