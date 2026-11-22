@@ -10,6 +10,7 @@ const show = id => document.querySelectorAll('.screen, #play').forEach(e => (e.h
 const COLORS = ['#ff5a5f', '#3fa7ff', '#ffc93c', '#5ad17a'];
 
 $('name').value = localStorage.name || '';
+$('name').oninput = () => myName();
 const myName = () => (localStorage.name = $('name').value.trim().slice(0, 12)); // rỗng thì server tự đặt "Người N"
 // chặn chạm đúp / chụm 2 ngón phóng to (Safari iOS bỏ qua user-scalable=no)
 for (const ev of ['gesturestart', 'dblclick']) document.addEventListener(ev, e => e.preventDefault(), { passive: false });
