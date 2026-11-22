@@ -68,9 +68,13 @@ function playLocal(g) {
 }
 
 // ---------- Online ----------
+// trên github.io chỉ có file tĩnh, phòng online chạy ở server Render
+const SERVER = location.hostname.endsWith('github.io') ? '81games.onrender.com' : location.host;
+if (SERVER !== location.host) fetch('https://' + SERVER, { mode: 'no-cors' }).catch(() => {}); // đánh thức server free đang ngủ
+
 function connect(first) {
   $('msg').textContent = '';
-  const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}`);
+  const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${SERVER}`);
   const s = (session = { ws, local: false, game: null, state: null, me: null });
   const out = m => ws.readyState === 1 && ws.send(JSON.stringify(m));
   s.out = out;
@@ -94,7 +98,7 @@ function renderLobby(m) {
   show('lobby');
   $('lobbyMsg').textContent = '';
   $('roomCode').textContent = m.code;
-  $('joinHint').textContent = `Bạn bè cùng wifi mở ${location.host} rồi nhập mã này`;
+  $('joinHint').textContent = `Bạn bè mở ${location.host}${location.pathname} rồi nhập mã này`;
   $('lobbyGame').textContent = games[m.game].meta.name;
   const isHost = m.players.find(p => !p.bot)?.id === m.you;
   $('hostCtl').hidden = !isHost;
