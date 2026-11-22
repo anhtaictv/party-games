@@ -71,7 +71,7 @@ new WebSocketServer({ server }).on('connection', ws => {
 
     if (m.t === 'create' || m.t === 'join') {
       if (room) return;
-      const name = String(m.name ?? '').trim().slice(0, 12) || `P${nextId}`;
+      const name = String(m.name ?? '').trim().slice(0, 12);
       if (m.t === 'create') {
         if (!Object.hasOwn(games, m.game)) return;
         room = { code: newCode(), game: m.game, players: [], inputs: {}, state: null, timer: null };
@@ -83,7 +83,7 @@ new WebSocketServer({ server }).on('connection', ws => {
         if (r.players.length >= games[r.game].meta.max) return send(ws, { t: 'error', msg: 'Phòng đã đầy' });
         room = r;
       }
-      me = addPlayer(room, name, ws);
+      me = addPlayer(room, name || `Người ${room.players.length + 1}`, ws);
       return lobby(room);
     }
     if (!room) return;

@@ -10,7 +10,9 @@ const show = id => document.querySelectorAll('.screen, #play').forEach(e => (e.h
 const COLORS = ['#ff5a5f', '#3fa7ff', '#ffc93c', '#5ad17a'];
 
 $('name').value = localStorage.name || '';
-const myName = () => (localStorage.name = $('name').value.trim().slice(0, 12)) || 'Bạn';
+const myName = () => (localStorage.name = $('name').value.trim().slice(0, 12)); // rỗng thì server tự đặt "Người N"
+// chặn chạm đúp / chụm 2 ngón phóng to (Safari iOS bỏ qua user-scalable=no)
+for (const ev of ['gesturestart', 'dblclick']) document.addEventListener(ev, e => e.preventDefault(), { passive: false });
 
 let session = null; // { game, state, me, local, ws }
 
@@ -61,7 +63,7 @@ $('search').oninput = () => {
 $('joinBtn').onclick = () => connect({ t: 'join', code: $('code').value.trim() });
 
 function playLocal(g) {
-  const players = [{ id: 'me', name: myName(), color: COLORS[0] }];
+  const players = [{ id: 'me', name: myName() || 'Bạn', color: COLORS[0] }];
   for (let i = 1; i < g.meta.max; i++) players.push({ id: 'bot' + i, name: 'Máy ' + i, color: COLORS[i] });
   session = { game: g, local: true, me: 'me', state: g.init(players) };
   startGame();
