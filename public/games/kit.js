@@ -241,7 +241,7 @@ const MELODY = [
 const ROOTS = [48, 45, 41, 43, 48, 45, 41, 43]; // C3 A2 F2 G2
 const CHORD = r => (r === 45 ? [57, 60, 64] : r === 41 ? [53, 57, 60] : r === 43 ? [55, 59, 62] : [55, 60, 64]);
 const STEP = 60 / 128 / 2;
-export const music = { on: globalThis.localStorage?.music !== '0', mode: null, step: 0, next: 0, loop: 0 };
+export const music = { on: globalThis.localStorage?.music === '1', mode: null, step: 0, next: 0, loop: 0 };
 export function setMusic(on) { music.on = on; try { localStorage.music = on ? '1' : '0'; } catch {} }
 // 'menu' = nhỏ, không trống · 'play' = đủ dàn · null = tắt
 export const musicMode = mode => { music.mode = mode; };
