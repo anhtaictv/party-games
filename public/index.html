@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1b1f3b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<title>Party Phone</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; color: #fff; font-family: system-ui, sans-serif; overscroll-behavior: none;
+    background: radial-gradient(120% 60% at 50% 0%, #2b2f6b 0%, #12152b 60%) fixed #12152b; }
+  [hidden] { display: none !important; }
+  .screen { min-height: 100dvh; padding: 16px; display: flex; flex-direction: column; gap: 12px; max-width: 720px; margin: auto; }
+  h1 { margin: 8px 0 0; font-size: 34px; font-weight: 900; letter-spacing: -.5px;
+    background: linear-gradient(90deg, #ff5a5f, #ffc93c, #5ad17a, #3fa7ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { margin: -6px 0 4px; opacity: .6; font-size: 14px; }
+  input, button { font: inherit; padding: 12px; border-radius: 12px; border: 0; }
+  input { background: #ffffff12; color: #fff; width: 100%; outline: 1px solid #ffffff1a; }
+  input:focus { outline: 2px solid #3fa7ff; }
+  button { background: linear-gradient(#56b3ff, #2f8ee6); color: #fff; font-weight: 700; box-shadow: 0 3px 0 #1d5f9e; transition: transform .08s; }
+  button:active { transform: translateY(2px); box-shadow: 0 1px 0 #1d5f9e; }
+  button.alt { background: #ffffff1a; box-shadow: 0 3px 0 #0006; }
+  .card { background: linear-gradient(#262b57, #1c2045); padding: 10px; border-radius: 16px; display: flex; flex-direction: column; gap: 6px;
+    position: relative; box-shadow: 0 6px 18px #0006, inset 0 1px 0 #ffffff14; animation: pop .35s both; }
+  .card small { opacity: .7; font-size: 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.6em; }
+  .card .row button { padding: 9px 4px; font-size: 14px; }
+  .thumb { width: 100%; aspect-ratio: 4 / 3; border-radius: 10px; background: #0d1024; display: block; }
+  .card b { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+  .chip { flex: none; font-weight: 600; font-size: 11px; padding: 2px 8px; border-radius: 99px; background: #000a; }
+  #games { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  #search { position: sticky; top: 8px; z-index: 2; backdrop-filter: blur(8px); background: #1b1f45dd; }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.97); } }
+  .row { display: flex; gap: 8px; }
+  .row > * { flex: 1; }
+  #msg { color: #ff8a8a; min-height: 1.2em; }
+  .dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+  #players li { padding: 6px 0; display: flex; align-items: center; }
+  #players li button { margin-left: auto; padding: 4px 10px; }
+  #roomCode { font-size: 48px; letter-spacing: 6px; font-weight: 800; text-align: center; }
+
+  #play { position: fixed; inset: 0; display: flex; flex-direction: column; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #top { position: relative; flex: 1 1 60%; }
+  #cv { width: 100%; height: 100%; display: block; }
+  #quit, #mute { position: absolute; right: 8px; bottom: 8px; padding: 6px 12px; background: #0008; box-shadow: none; }
+  #mute { right: auto; left: 8px; }
+  #pad { flex: 0 0 38%; background: linear-gradient(#151937, #0a0c1d); border-top: 1px solid #ffffff14; display: flex; align-items: center; justify-content: space-around; padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); position: relative; }
+  #help { position: absolute; top: 6px; left: 0; right: 0; text-align: center; font-size: 12px; opacity: .6; }
+  #stick { width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle, #1a1e40 40%, #262b57); box-shadow: inset 0 4px 12px #0008, 0 0 0 2px #ffffff10; display: grid; place-items: center; touch-action: none; }
+  #knob { width: 64px; height: 64px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #8a93e6, #4b5394 70%); box-shadow: 0 6px 12px #0009; pointer-events: none; transition: transform .06s; }
+  #btns { display: grid; grid-template-columns: repeat(2, 72px); gap: 12px; }
+  .pbtn { width: 72px; height: 72px; border-radius: 50%; font-size: 24px; font-weight: 900; touch-action: none; text-shadow: 0 2px 0 #0004;
+    background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--c) 60%, #fff), var(--c) 60%); box-shadow: 0 5px 0 color-mix(in srgb, var(--c) 55%, #000), 0 8px 14px #0008; }
+  .pbtn:active { transform: translateY(4px); box-shadow: 0 1px 0 color-mix(in srgb, var(--c) 55%, #000), 0 3px 6px #0008; filter: brightness(1.15); }
+  .pbtn.A { --c: #5ad17a; } .pbtn.B { --c: #ff5a5f; } .pbtn.X { --c: #3fa7ff; } .pbtn.Y { --c: #ffc93c; color: #222; }
+</style>
+</head>
+<body>
+<div id="menu" class="screen">
+  <h1>Party Phone</h1>
+  <div class="sub">81 game · chơi với máy hoặc cùng bạn bè qua wifi</div>
+  <input id="name" placeholder="Tên của bạn" maxlength="12">
+  <input id="search" placeholder="🔍 Tìm game…">
+  <div id="games"></div>
+  <div class="card">
+    <b>Vào phòng của bạn bè</b>
+    <div class="row"><input id="code" inputmode="numeric" placeholder="Mã phòng" maxlength="4"><button id="joinBtn">Vào</button></div>
+  </div>
+  <div id="msg"></div>
+</div>
+
+<div id="lobby" class="screen" hidden>
+  <div>Mã phòng</div>
+  <div id="roomCode"></div>
+  <small id="joinHint"></small>
+  <b id="lobbyGame"></b>
+  <ul id="players" style="list-style:none;padding:0;margin:0"></ul>
+  <div id="hostCtl" class="row"><button id="addBot" class="alt">+ Máy</button><button id="startBtn">Bắt đầu</button></div>
+  <small id="waitHost">Chờ chủ phòng bắt đầu…</small>
+  <button id="leave" class="alt">Rời phòng</button>
+  <div id="lobbyMsg" style="color:#ff8a8a"></div>
+</div>
+
+<div id="play" hidden>
+  <div id="top"><canvas id="cv"></canvas><button id="mute" class="alt"></button><button id="quit">Thoát</button></div>
+  <div id="pad">
+    <div id="help"></div>
+    <div id="stick"><div id="knob"></div></div>
+    <div id="btns"></div>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
