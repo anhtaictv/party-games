@@ -73,7 +73,15 @@ function playLocal(g) {
 // ---------- Online ----------
 // trên github.io chỉ có file tĩnh, phòng online chạy ở server Render
 const SERVER = location.hostname.endsWith('github.io') ? 'eight1games.onrender.com' : location.host;
-if (SERVER !== location.host) fetch('https://' + SERVER, { mode: 'no-cors' }).catch(() => {}); // đánh thức server free đang ngủ
+
+// đếm người đang mở trang: giữ một kết nối nhẹ, server báo số người mỗi 5 giây
+$('ngames').textContent = Object.keys(games).length;
+(function presence() {
+  const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${SERVER}`);
+  ws.onopen = () => ws.send('{"t":"hello"}');
+  ws.onmessage = e => { const m = JSON.parse(e.data); if (m.t === 'online') $('online').textContent = `🟢 ${m.n} người đang online · ${m.playing} đang chơi phòng`; };
+  ws.onclose = () => { $('online').textContent = ''; setTimeout(presence, 5000); };
+})();
 
 function connect(first) {
   $('msg').textContent = '';

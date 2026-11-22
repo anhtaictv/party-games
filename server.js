@@ -62,13 +62,25 @@ function start(room) {
   }, TICK * 1000);
 }
 
-new WebSocketServer({ server }).on('connection', ws => {
+const wss = new WebSocketServer({ server });
+// số người đang mở trang (kết nối 'hello') và số người đang trong phòng
+const watchers = new Set();
+function online() {
+  let playing = 0;
+  for (const r of rooms.values()) playing += r.players.filter(p => p.ws).length;
+  const m = JSON.stringify({ t: 'online', n: watchers.size, playing });
+  for (const w of watchers) send(w, m);
+}
+setInterval(online, 5000);
+
+wss.on('connection', ws => {
   let room = null, me = null;
 
   ws.on('message', raw => {
     let m;
     try { m = JSON.parse(raw); } catch { return; }
 
+    if (m.t === 'hello') { watchers.add(ws); return online(); }
     if (m.t === 'create' || m.t === 'join') {
       if (room) return;
       const name = String(m.name ?? '').trim().slice(0, 12);
@@ -105,6 +117,7 @@ new WebSocketServer({ server }).on('connection', ws => {
   });
 
   ws.on('close', () => {
+    watchers.delete(ws);
     if (!room) return;
     me.ws = null; // người rời phòng thì máy chơi thay
     if (!room.state) room.players = room.players.filter(p => p !== me);

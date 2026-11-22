@@ -11,6 +11,7 @@ import blocks from './blocks.js';
 import misc from './misc.js';
 import roles from './roles.js';
 import special from './special.js';
+import extra from './extra.js';
 
-const list = [sumo, ...dodge, ...arena, ...field, ...party, ...runner, ...versus, ...bombs, ...blocks, ...misc, ...roles, ...special];
+const list = [sumo, ...dodge, ...arena, ...field, ...party, ...runner, ...versus, ...bombs, ...blocks, ...misc, ...roles, ...special, ...extra];
 export const games = Object.fromEntries(list.map(g => [g.meta.id, g]));
