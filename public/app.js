@@ -69,7 +69,7 @@ function playLocal(g) {
 
 // ---------- Online ----------
 // trên github.io chỉ có file tĩnh, phòng online chạy ở server Render
-const SERVER = location.hostname.endsWith('github.io') ? '81games.onrender.com' : location.host;
+const SERVER = location.hostname.endsWith('github.io') ? 'eight1games.onrender.com' : location.host;
 if (SERVER !== location.host) fetch('https://' + SERVER, { mode: 'no-cors' }).catch(() => {}); // đánh thức server free đang ngủ
 
 function connect(first) {
