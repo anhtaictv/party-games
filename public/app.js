@@ -77,6 +77,12 @@ if (SERVER !== location.host) fetch('https://' + SERVER, { mode: 'no-cors' }).ca
 
 function connect(first) {
   $('msg').textContent = '';
+  // chơi online phải có tên, không thì mọi người đều hiện tên mặc định
+  if (!myName()) {
+    $('name').scrollIntoView({ block: 'center' }); $('name').focus();
+    $('name').placeholder = '👉 Nhập tên trước khi vào phòng';
+    return;
+  }
   const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${SERVER}`);
   const s = (session = { ws, local: false, game: null, state: null, me: null });
   const out = m => ws.readyState === 1 && ws.send(JSON.stringify(m));
