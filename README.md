@@ -1,6 +1,6 @@
 # 🎉 Party Games
 
-99 mini-game party chơi ngay trên trình duyệt, 1–4 người. Mỗi người dùng điện thoại của mình làm tay cầm, hoặc chơi với máy (bot) trên một thiết bị. Không cần cài đặt, không cần tài khoản.
+104 mini-game party chơi ngay trên trình duyệt, 1–8 người. Mỗi người dùng điện thoại của mình làm tay cầm, hoặc chơi với máy (bot) trên một thiết bị. Không cần cài đặt, không cần tài khoản.
 
 **▶ Chơi ngay:** https://anhtaictv.github.io/party-games/
 
@@ -8,7 +8,7 @@
 
 1. Mở link trên, nhập tên.
 2. **Chơi với máy:** chọn game, bấm **▶ Chơi**. Các chỗ còn lại do máy chơi.
-3. **Chơi cùng bạn bè:** chọn game, bấm **Phòng** để tạo phòng, đọc mã 4 số cho bạn. Bạn bè mở cùng link, nhập mã để vào. Tối đa 4 người, chủ phòng có thể thêm máy cho đủ chỗ.
+3. **Chơi cùng bạn bè:** chọn game, bấm **Phòng** để tạo phòng, đọc mã 4 số cho bạn. Bạn bè mở cùng link, nhập mã để vào. Tối đa 4 người (8 người ở các game ghi 👥 tới 8), chủ phòng có thể thêm máy cho đủ chỗ.
 
 Điều khiển:
 - **Điện thoại:** cần điều khiển ảo bên trái, nút A/B/X/Y bên phải. Xoay ngang để chơi toàn màn hình.
@@ -16,7 +16,7 @@
 - **iPhone:** bấm *Chia sẻ → Thêm vào MH chính* để chơi toàn màn hình như app.
 - Nhạc nền tắt sẵn, bấm 🎵 để bật.
 
-## Danh sách game (99)
+## Danh sách game (104)
 
 | # | Game | Người chơi | Mô tả |
 |---|---|---|---|
@@ -119,6 +119,11 @@
 | 97 | Bóng Chuyền Bãi Biển | 2–4 | Chạy đỡ bóng qua lưới, nhảy lên lúc bóng trên đầu là đập mạnh. Bóng rơi xuống cát bên nào thì bên kia được điểm. Đội nào 5 điểm trước thắng |
 | 98 | Trượt Đá Băng | 1–4 | Lần lượt đẩy đá trượt về tâm vòng tròn, giữ B để chà băng cho đá trượt xa hơn. Đá có thể hất văng đá người khác. Đá càng gần tâm càng nhiều điểm |
 | 99 | Ném Rổ Tốc Độ | 1–4 | Giữ B lấy lực, thả ra để ném vào rổ: lực phải vừa với khoảng cách (vạch xanh trên thanh lực). Ném ngoài vạch cong được 3 điểm. Xô người khác cho trượt tay |
+| 100 | Vua Đồi | 2–8 | Đứng trong vòng sáng để ghi điểm, càng đông người chen vào thì mỗi người càng ít điểm. Xô người khác ra, vòng đổi chỗ liên tục |
+| 101 | Zombie Đuổi Bắt | 2–8 | Một người là zombie, chạm ai người đó cũng thành zombie. Còn người thường sống tới hết giờ là người thường thắng, không thì zombie đầu tiên thắng |
+| 102 | Hái Sao Rơi | 1–8 | Sao và bom rơi từ trời xuống chỗ có vòng tròn. Nhặt sao ghi điểm, đứng dưới bom là bị choáng và mất 2 sao |
+| 103 | Đảo Co Lại | 2–8 | Hòn đảo nhỏ dần, rơi xuống biển là bị loại. Xô người khác ra mép, ai trụ lại cuối cùng thắng |
+| 104 | Đua Vịt | 1–8 | Bấm A và B xen kẽ thật nhanh để vịt bơi tới đích. Bấm trùng một nút hai lần là vịt chúi đầu |
 
 Luật và nút bấm của từng game hiện ngay trong app trước khi vào ván.
 

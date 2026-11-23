@@ -2,6 +2,8 @@
 // Quy ước module game: meta, init(players), step(s, inputs, dt), bot(s, id), render(ctx, s, W, H, me).
 
 export const TAU = Math.PI * 2;
+// màu người chơi theo thứ tự vào phòng (tối đa 8)
+export const COLORS = ['#ff5a5f', '#3fa7ff', '#ffc93c', '#5ad17a', '#b072ff', '#ff8c3a', '#3fe0d0', '#ff7ac8'];
 export const rand = (a, b) => a + Math.random() * (b - a);
 export const randi = (a, b) => Math.floor(rand(a, b + 1));
 export const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -371,19 +373,21 @@ export function char(ctx, p, me, r = 14, color = p.color, label = p.name) {
 export const hearts = p => (p.alive === false ? '✖' : '♥'.repeat(Math.max(0, p.lives)));
 // thanh trên cùng: mỗi người một viên
 export function hud(ctx, s, W, val, extra, me) {
-  const n = s.players.length, w = W / n;
+  // quá 4 người thì xuống hàng thứ hai
+  const n = s.players.length, cols = Math.min(n, 4), w = W / cols, rows = Math.ceil(n / cols);
   s.players.forEach((p, i) => {
-    const x = i * w + 2;
-    panel(ctx, x, 2, w - 4, 19, p.alive === false ? '#0006' : '#000a', 9.5);
+    const x = (i % cols) * w + 2, y = 2 + Math.floor(i / cols) * 21;
+    panel(ctx, x, y, w - 4, 19, p.alive === false ? '#0006' : '#000a', 9.5);
     if (p.id === me) { ctx.strokeStyle = p.color; ctx.lineWidth = 1.5; ctx.stroke(); }
-    disc(ctx, x + 10, 11.5, 4.5, p.color);
-    text(ctx, `${p.name} ${val(p)}`, x + 18 + (w - 26) / 2, 11.5, 11, shade(p.color, 0.3));
+    disc(ctx, x + 10, y + 9.5, 4.5, p.color);
+    text(ctx, `${p.name} ${val(p)}`, x + 18 + (w - 26) / 2, y + 9.5, 11, shade(p.color, 0.3));
   });
   if (extra) {
+    const y = 4 + rows * 21;
     ctx.font = 'bold 12px system-ui, sans-serif';
     const tw = ctx.measureText(extra).width + 18;
-    panel(ctx, W / 2 - tw / 2, 25, tw, 18, '#0007', 9);
-    text(ctx, extra, W / 2, 34, 12, '#fff');
+    panel(ctx, W / 2 - tw / 2, y, tw, 18, '#0007', 9);
+    text(ctx, extra, W / 2, y + 9, 12, '#fff');
   }
 }
 export function overlay(ctx, s, W, H, me) {
@@ -417,7 +421,9 @@ export function overlay(ctx, s, W, H, me) {
     panel(ctx, -W * 0.42, -58, W * 0.84, 116, '#000c', 18);
     if (ws.length) text(ctx, '🏆', 0, -34, 22, '#fff');
     text(ctx, title, 0, -4, 20, ws.length === 1 ? shade(ws[0].color, 0.2) : '#fff');
-    text(ctx, s.players.map(p => `${p.name}: ${p.wins}`).join('   '), 0, 30, 12, '#ccc');
+    const sc = s.players.map(p => `${p.name}: ${p.wins}`);
+    if (sc.length > 4) { text(ctx, sc.slice(0, 4).join('   '), 0, 24, 11, '#ccc'); text(ctx, sc.slice(4).join('   '), 0, 40, 11, '#ccc'); }
+    else text(ctx, sc.join('   '), 0, 30, 12, '#ccc');
     ctx.restore();
   }
   drawParts(ctx);

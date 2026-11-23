@@ -1,5 +1,5 @@
 import { games } from './games/index.js';
-import { fxReset, sound, setSound, sfx, unlockAudio, music, setMusic, musicMode } from './games/kit.js';
+import { COLORS, fxReset, sound, setSound, sfx, unlockAudio, music, setMusic, musicMode } from './games/kit.js';
 
 // trình duyệt chỉ cho phát tiếng sau khi người dùng chạm
 addEventListener('pointerdown', unlockAudio);
@@ -8,7 +8,6 @@ addEventListener('keydown', unlockAudio);
 const $ = id => document.getElementById(id);
 const show = id => { document.querySelectorAll('.screen, #play').forEach(e => (e.hidden = e.id !== id)); musicMode(id === 'play' ? 'play' : 'menu'); };
 musicMode('menu');
-const COLORS = ['#ff5a5f', '#3fa7ff', '#ffc93c', '#5ad17a'];
 
 $('name').value = localStorage.name || '';
 $('name').oninput = () => myName();
@@ -230,6 +229,7 @@ addEventListener('resize', fit);
 let last = 0;
 function startGame() {
   show('play');
+  $('play').classList.toggle('hud2', session.state.players.length > 4);
   fit();
   fxReset();
   setupButtons(session.game.meta.buttons);

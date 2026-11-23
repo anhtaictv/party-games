@@ -68,6 +68,8 @@
     #quit, #mute { top: 30px; bottom: auto; }
     #music { top: 30px; bottom: auto; left: auto; right: calc(146px + env(safe-area-inset-right)); }
     #mute { left: auto; right: calc(96px + env(safe-area-inset-right)); } #quit { right: calc(14px + env(safe-area-inset-right)); }
+    /* trên 4 người thanh điểm có 2 hàng: dời xuống thêm một hàng */
+    #play.hud2 #help { top: 55px; } #play.hud2 :is(#quit, #mute, #music) { top: 51px; }
   }
   #iosHint { font-size: 13px; padding: 8px 12px; border-radius: 12px; background: #3fa7ff22; outline: 1px solid #3fa7ff55; }
   .pbtn small { display: block; font-size: 10px; font-weight: 700; opacity: .8; margin-top: -4px; }

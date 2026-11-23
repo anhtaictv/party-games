@@ -2,6 +2,7 @@
 import assert from 'node:assert';
 import * as sumo from './public/games/sumo.js';
 import { games } from './public/games/index.js';
+import { COLORS } from './public/games/kit.js';
 
 const s = sumo.init([{ id: 1, name: 'A', color: '#f00' }, { id: 2, name: 'B', color: '#00f' }]);
 for (let i = 0; i < 900 && s.phase !== 'over'; i++) sumo.step(s, { 1: { dx: 0, dy: 1, b: i % 2 === 0 } }, 1 / 30);
@@ -9,7 +10,6 @@ assert.equal(s.winner, 1);
 
 // canvas giả: gọi gì cũng được
 const ctx = new Proxy(function () {}, { get: (t, k) => (k === Symbol.toPrimitive ? () => 0 : k === 'width' ? 0 : ctx), apply: () => ctx, set: () => true });
-const COLORS = ['#ff5a5f', '#3fa7ff', '#ffc93c', '#5ad17a'];
 let bad = 0;
 for (const g of Object.values(games)) {
   for (const n of new Set([g.meta.min, g.meta.max])) {

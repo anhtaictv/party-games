@@ -4,11 +4,11 @@ import os from 'node:os';
 import path from 'node:path';
 import { WebSocketServer } from 'ws';
 import { games } from './public/games/index.js';
+import { COLORS } from './public/games/kit.js';
 
 const PORT = process.env.PORT || 3210; // 3000 đang bị chương trình khác trên máy dùng
 const PUB = path.join(import.meta.dirname, 'public');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.css': 'text/css' };
-const COLORS = ['#ff5a5f', '#3fa7ff', '#ffc93c', '#5ad17a'];
 const TICK = 1 / 30;
 
 const server = http.createServer((req, res) => {
