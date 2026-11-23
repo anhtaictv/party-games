@@ -168,3 +168,12 @@ Thêm game: viết module trong `public/games/`, import vào `public/games/index
 
 - **Giao diện:** GitHub Pages, tự deploy mỗi lần push lên `main` (`.github/workflows/pages.yml`). Lúc deploy, `app.js` và mọi game được gộp và nén thành một file bằng esbuild.
 - **Phòng online:** máy chủ WebSocket chạy trên Render (`render.yaml`). Gói miễn phí ngủ khi không dùng, nên `.github/workflows/keepalive.yml` gọi máy chủ mỗi 10 phút cho nó luôn thức.
+
+## Giấy phép
+
+© 2026 anhtaictv. Phát hành theo giấy phép [GNU AGPL-3.0](LICENSE).
+
+Bạn được dùng, sửa và chia sẻ lại mã nguồn, kể cả cho mục đích thương mại, miễn là:
+- giữ nguyên thông báo bản quyền và giấy phép này;
+- bản sửa đổi cũng phải phát hành theo AGPL-3.0;
+- nếu chạy bản đã sửa thành dịch vụ cho người khác dùng qua mạng (ví dụ một trang web chơi game), phải cho những người dùng đó tải được mã nguồn của bản đó.
