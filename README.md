@@ -71,7 +71,7 @@
 | 49 | Nhớ Đường Tìm Kho Báu | 1–4 | Nhớ con đường vừa sáng lên, bước sai là về vạch xuất phát. Ai tới rương trước thắng |
 | 50 | Bóng Bàn | 2 | Đỡ bóng bằng vợt, đánh bằng mép vợt để bóng đi chéo. Ai được 5 điểm trước thắng |
 | 51 | Đấu Kiếm | 2 | Tiến lùi và đâm trúng đối thủ trước. Ai được 5 điểm thắng |
-| 52 | Đua Xe | 1–4 | Xe tự chạy, a chỉ việc lái. Đua 3 vòng, né vũng dầu |
+| 52 | Đua Xe | 1–4 | Xe tự chạy, bạn chỉ việc lái. Đua 3 vòng, né vũng dầu |
 | 53 | Phi Đội Bắn Máy Bay | 1–4 | Bay và tự động bắn hạ máy bay địch, cuối trận có phi thuyền trùm. Nhiều điểm nhất thắng |
 | 54 | Né Phi Thuyền | 1–4 | Phi thuyền khổng lồ xả đạn, chỉ trúng buồng lái mới mất mạng. Người cuối cùng còn bay thắng |
 | 55 | Pháo Binh | 2–4 | Canh góc, lực và hướng gió để bắn pháo trúng đối thủ. Người cuối cùng còn trụ thắng |

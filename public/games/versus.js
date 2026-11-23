@@ -86,7 +86,7 @@ const onTrack = p => { const e = Math.hypot((p.x - CX) / RX, (p.y - CY) / RY); r
 const angAt = p => Math.atan2((p.y - CY) / RY, (p.x - CX) / RX);
 const OIL = [0.9, 2.3, 3.6, 5.1].map(a => ({ x: CX + Math.cos(a) * RX * rand(0.85, 1.15), y: CY + Math.sin(a) * RY * rand(0.85, 1.15) }));
 export const kartRace = K.make(
-  { id: 'kart', name: 'Đua Xe', desc: 'Xe tự chạy, a chỉ việc lái. Đua 3 vòng, né vũng dầu', help: 'Cần: chọn hướng lái · B: tăng tốc (hồi 3 giây)', buttons: ['B'] },
+  { id: 'kart', name: 'Đua Xe', desc: 'Xe tự chạy, bạn chỉ việc lái. Đua 3 vòng, né vũng dầu', help: 'Cần: chọn hướng lái · B: tăng tốc (hồi 3 giây)', buttons: ['B'] },
   {
     jump: false, noWalk: true, limit: 120,
     pos: (i, n) => ({ x: CX + RX + (i - (n - 1) / 2) * 14, y: CY - 10 - i * 10, h: Math.PI / 2, prog: 0, boost: 0, bcd: 0, spin: 0, last: 0 }),
