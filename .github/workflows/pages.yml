@@ -16,8 +16,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # gộp app.js + mọi game thành một file đã nén: trình duyệt tải 1 file thay vì ~20 file nối đuôi nhau
+      - run: |
+          cp -r public dist
+          rm -r dist/games
+          npx -y esbuild@0.24.0 public/app.js --bundle --minify --format=esm --target=es2020 --outfile=dist/app.js --allow-overwrite
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: public
+          path: dist
       - id: d
         uses: actions/deploy-pages@v4

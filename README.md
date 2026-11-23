@@ -1,6 +1,6 @@
 # 🎉 Party Games
 
-105 mini-game party chơi ngay trên trình duyệt, 1–8 người. Mỗi người dùng điện thoại của mình làm tay cầm, hoặc chơi với máy (bot) trên một thiết bị. Không cần cài đặt, không cần tài khoản.
+110 mini-game party chơi ngay trên trình duyệt, 1–8 người. Mỗi người dùng điện thoại của mình làm tay cầm, hoặc chơi với máy (bot) trên một thiết bị. Không cần cài đặt, không cần tài khoản.
 
 **▶ Chơi ngay:** https://anhtaictv.github.io/party-games/
 
@@ -16,7 +16,7 @@
 - **iPhone:** bấm *Chia sẻ → Thêm vào MH chính* để chơi toàn màn hình như app.
 - Nhạc nền tắt sẵn, bấm 🎵 để bật.
 
-## Danh sách game (105)
+## Danh sách game (110)
 
 | # | Game | Người chơi | Mô tả |
 |---|---|---|---|
@@ -125,6 +125,11 @@
 | 103 | Đảo Co Lại | 2–8 | Hòn đảo nhỏ dần, rơi xuống biển là bị loại. Xô người khác ra mép, ai trụ lại cuối cùng thắng |
 | 104 | Đua Vịt | 1–8 | Bấm A và B xen kẽ thật nhanh để vịt bơi tới đích. Bấm trùng một nút hai lần là vịt chúi đầu |
 | 105 | Cướp Cờ | 2–8 | Hai đội tranh lá cờ giữa sân. Cầm cờ chạy về vạch nhà mình là ghi điểm, bị đội kia chạm vào là rơi cờ. Đội nào 3 điểm trước thắng |
+| 106 | Ông Bảo | 1–8 | Chỉ làm theo lệnh có chữ "Ông bảo". Lệnh không có chữ đó thì đứng im, bấm là mất mạng. Lệnh nhanh dần, ai còn mạng cuối cùng thắng |
+| 107 | Gõ Trống | 1–8 | Nốt đỏ (A) và nốt xanh (B) rơi xuống, bấm đúng nút lúc nốt chạm vạch. Trúng chuẩn 3 điểm, hơi lệch 1 điểm, chuỗi 10 nốt liền được cộng thêm. Hết bài ai nhiều điểm nhất thắng |
+| 108 | Bịt Mắt Đập Niêu | 1–8 | Ai cũng bị bịt mắt, chỉ thấy quanh mình. Vòng dưới chân càng đỏ là càng gần cái niêu. Vung gậy trúng niêu được 1 điểm, vung trượt là chóng mặt, vụt trúng người khác thì họ choáng |
+| 109 | Loạn Hướng | 1–8 | Cứ 8 giây cần điều khiển lại bị xoay hoặc lật ngược, cả sân cùng bị. Nhìn bảng hướng dẫn mà nhặt sao cho nhanh. Hết giờ ai nhiều sao nhất thắng |
+| 110 | Nhảy Bao Bố | 1–8 | Thanh lực chạy lên xuống, bấm lúc thanh trong vùng xanh để nhảy, càng gần đỉnh nhảy càng xa. Bấm ngoài vùng xanh là ngã sấp mặt. Ai tới đích trước thắng |
 
 Luật và nút bấm của từng game hiện ngay trong app trước khi vào ván.
 

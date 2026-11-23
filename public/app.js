@@ -46,10 +46,18 @@ function thumb(g, cv) {
   sound.quiet = false;
   fxReset();
 }
+// mỗi khung hình chỉ vẽ một ảnh, không dồn cả chục ảnh làm đứng trang lúc mới mở
+const thumbQueue = [];
+const drainThumbs = () => {
+  const cv = thumbQueue.shift();
+  if (!cv) return;
+  thumb(games[cv.dataset.id], cv);
+  requestAnimationFrame(drainThumbs);
+};
 const seen = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   seen.unobserve(e.target);
-  thumb(games[e.target.dataset.id], e.target);
+  if (thumbQueue.push(e.target) === 1) requestAnimationFrame(drainThumbs);
 }), { rootMargin: '200px' });
 for (const g of Object.values(games)) {
   const el = document.createElement('div');
