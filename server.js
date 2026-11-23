@@ -5,11 +5,14 @@ import path from 'node:path';
 import { WebSocketServer } from 'ws';
 import { games } from './public/games/index.js';
 import { COLORS } from './public/games/kit.js';
+import { snap, diff } from './public/delta.js';
 
 const PORT = process.env.PORT || 3210; // 3000 đang bị chương trình khác trên máy dùng
 const PUB = path.join(import.meta.dirname, 'public');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.css': 'text/css' };
 const TICK = 1 / 30;
+// mã phòng 4 số (1000–9999): chừa chỗ trống để luôn tìm được mã mới nhanh; một máy chủ cũng không chạy nổi chừng ấy phòng
+const MAX_ROOMS = 8000;
 
 const server = http.createServer((req, res) => {
   let url;
@@ -57,8 +60,11 @@ function start(room) {
   room.timer = setInterval(() => {
     for (const p of room.players) if (!p.ws) room.inputs[p.id] = g.bot(room.state, p.id);
     g.step(room.state, room.inputs, TICK);
-    const msg = JSON.stringify({ t: 'state', s: room.state });
-    for (const p of room.players) send(p.ws, msg);
+    // lần đầu gửi cả ván, sau đó chỉ gửi phần đổi (nhẹ hơn ~9 lần); không đổi gì thì không gửi
+    const cur = snap(room.state), d = room.prev && diff(room.prev, cur);
+    const msg = !room.prev ? JSON.stringify({ t: 'state', s: cur }) : d && JSON.stringify({ t: 'delta', d });
+    room.prev = cur;
+    if (msg) for (const p of room.players) send(p.ws, msg);
   }, TICK * 1000);
 }
 
@@ -86,7 +92,8 @@ wss.on('connection', ws => {
       const name = String(m.name ?? '').trim().slice(0, 12);
       if (m.t === 'create') {
         if (!Object.hasOwn(games, m.game)) return;
-        room = { code: newCode(), game: m.game, players: [], inputs: {}, state: null, timer: null };
+        if (rooms.size >= MAX_ROOMS) return send(ws, { t: 'error', msg: 'Máy chủ đang đầy phòng, thử lại sau ít phút' });
+        room = { code: newCode(), game: m.game, players: [], inputs: {}, state: null, prev: null, timer: null };
         rooms.set(room.code, room);
       } else {
         const r = rooms.get(String(m.code));

@@ -1,4 +1,5 @@
 import { games } from './games/index.js';
+import { patch } from './delta.js';
 import { COLORS, fxReset, sound, setSound, sfx, unlockAudio, music, setMusic, musicMode } from './games/kit.js';
 
 // trình duyệt chỉ cho phát tiếng sau khi người dùng chạm
@@ -91,6 +92,14 @@ function playLocal(g) {
 // trên github.io chỉ có file tĩnh, phòng online chạy ở server Render
 const SERVER = location.hostname.endsWith('github.io') ? 'eight1games.onrender.com' : location.host;
 
+// lưu sẵn trang trên máy (sw.js); chỉ bật trên trang thật để lúc phát triển không bị dính bản cũ
+if ('serviceWorker' in navigator && location.hostname.endsWith('github.io')) {
+  navigator.serviceWorker.register('sw.js').catch(e => console.warn('sw', e));
+  // bản mới chỉ báo ở menu, không cắt ngang ván đang chơi; tải lại để khớp với máy chủ phòng online
+  navigator.serviceWorker.addEventListener('message', e => { if (e.data?.t === 'update') document.getElementById('update').hidden = false; });
+  document.getElementById('update').onclick = () => location.reload();
+}
+
 // đếm người đang mở trang: giữ một kết nối nhẹ, server báo số người mỗi 5 giây
 $('ngames').textContent = Object.keys(games).length;
 (function presence() {
@@ -122,6 +131,7 @@ function connect(first) {
     if (m.t === 'lobby' && !m.playing) { s.game = games[m.game]; s.me = m.you; renderLobby(m); }
     if (m.t === 'lobby') { s.game = games[m.game]; s.me = m.you; }
     if (m.t === 'state') { const first = !s.state; s.state = m.s; if (first) startGame(); }
+    if (m.t === 'delta' && s.state) patch(s.state, m.d);
   };
   ws.onclose = () => {
     clearInterval(timer);

@@ -156,6 +156,8 @@ Các máy cùng mạng Wi-Fi mở `http://<IP-máy-chủ>:3210` để vào chung
 server.js            máy chủ HTTP + WebSocket, chạy logic game 30 tick/giây
 public/index.html    giao diện
 public/app.js        sảnh, phòng, tay cầm, âm thanh
+public/delta.js      gửi trạng thái ván cho nhẹ: làm tròn số, chỉ gửi phần thay đổi
+public/sw.js         lưu sẵn trang trên máy, lần sau mở ngay (chỉ bật trên github.io)
 public/games/        mỗi game là một module: meta, init, step, bot, render
 test.js              kiểm tra mọi game chạy hết ván không lỗi
 ```
@@ -164,5 +166,5 @@ Thêm game: viết module trong `public/games/`, import vào `public/games/index
 
 ## Triển khai
 
-- **Giao diện:** GitHub Pages, tự deploy thư mục `public/` mỗi lần push lên `main` (`.github/workflows/pages.yml`).
-- **Phòng online:** máy chủ WebSocket chạy trên Render (`render.yaml`). Gói miễn phí sẽ ngủ khi không dùng, lần vào đầu có thể chờ khoảng 30–60 giây.
+- **Giao diện:** GitHub Pages, tự deploy mỗi lần push lên `main` (`.github/workflows/pages.yml`). Lúc deploy, `app.js` và mọi game được gộp và nén thành một file bằng esbuild.
+- **Phòng online:** máy chủ WebSocket chạy trên Render (`render.yaml`). Gói miễn phí ngủ khi không dùng, nên `.github/workflows/keepalive.yml` gọi máy chủ mỗi 10 phút cho nó luôn thức.

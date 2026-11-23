@@ -1,0 +1,14 @@
+name: keepalive
+# gói miễn phí của Render ngủ sau ~15 phút không ai vào, người vào phòng đầu tiên phải chờ 30–60 giây.
+# gọi máy chủ mỗi 10 phút để nó luôn thức (750 giờ miễn phí/tháng đủ cho 1 dịch vụ chạy liên tục).
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: curl -fsS --max-time 90 -o /dev/null -w "HTTP %{http_code} sau %{time_total}s\n" https://eight1games.onrender.com/
