@@ -225,4 +225,91 @@ export const duckRace = K.simple(
   },
 );
 
-export default [hill, zombie, starfall, shrink, duckRace];
+// ---------- Cướp cờ ----------
+// hai đội trái/phải, cờ ở giữa. Cầm cờ chạy về vạch nhà mình là ghi điểm, bị đội kia chạm là rơi cờ.
+const FLAG_WIN = 3, FLIMIT = 60, BASE = 50, FLAG_LOCK = 1.2, GRAB_SAFE = 0.5;
+const side = (s, t) => s.players.filter(p => p.team === t);
+const teamName = t => (t ? '🔵 Đội Phải' : '🔴 Đội Trái');
+const lineUp = s => {
+  const rows = Math.ceil(s.players.length / 2);
+  s.players.forEach((p, i) => Object.assign(p, { x: p.team ? F - 30 : 30, y: 80 + (Math.floor(i / 2) + 0.5) * ((F - 100) / rows), kx: 0, ky: 0, stun: 0.6, fx: p.team ? -1 : 1, fy: 0 }));
+  s.flag = { x: C, y: C + 10, by: null, lock: 0 };
+};
+export const flag = K.make(
+  { id: 'flag', name: 'Cướp Cờ', desc: 'Hai đội tranh lá cờ giữa sân. Cầm cờ chạy về vạch nhà mình là ghi điểm, bị đội kia chạm vào là rơi cờ. Đội nào 3 điểm trước thắng', help: 'Cần: chạy · B: lao tới', min: 2, max: 8, buttons: ['B'] },
+  {
+    jump: false, limit: FLIMIT, noWalk: true,
+    extra: (p, i) => ({ team: i % 2, dcd: 0 }),
+    init(s) { s.pts = [0, 0]; lineUp(s); },
+    move(s, p, dt) {
+      p.dcd = Math.max(0, p.dcd - dt);
+      if (p.tap.b && p.dcd <= 0) { p.dcd = 1.5; p.kx += p.fx * 300; p.ky += p.fy * 300; }
+      K.walk(p, dt, 130, 14, 14, F - 14, F - 14);
+    },
+    update(s, dt, a) {
+      const c = K.byId(s, s.flag.by);
+      if (!c) {
+        s.flag.lock = Math.max(0, s.flag.lock - dt);
+        if (s.flag.lock > 0) return;
+        // nhiều người cùng chạm một lúc thì bốc ngẫu nhiên, không ưu tiên ai vào phòng trước
+        const hands = a.filter(p => p.stun <= 0 && Math.hypot(p.x - s.flag.x, p.y - s.flag.y) < 20);
+        if (hands.length) Object.assign(s.flag, { by: K.pick(hands).id, safe: GRAB_SAFE });
+        return;
+      }
+      s.flag.safe = Math.max(0, s.flag.safe - dt);
+      if (s.flag.safe <= 0 && a.some(q => q.team !== c.team && q.stun <= 0 && K.dist(q, c) < TOUCH)) {
+        c.stun = 1; s.flag = { x: C, y: C + 10, by: null, lock: FLAG_LOCK }; s.tags = (s.tags || 0) + 1;
+      } else if (c.team ? c.x > F - BASE : c.x < BASE) {
+        s.pts[c.team]++; c.score++; s.goals = (s.goals || 0) + 1; lineUp(s);
+      }
+    },
+    end(s) {
+      const w = s.pts.findIndex(v => v >= FLAG_WIN);
+      if (w >= 0) return K.finish(s, side(s, w).map(p => p.id), `${teamName(w)} thắng!`);
+      if (s.t < FLIMIT) return;
+      if (s.pts[0] === s.pts[1]) return K.finish(s, [], 'Hoà!');
+      const t = s.pts[0] > s.pts[1] ? 0 : 1;
+      K.finish(s, side(s, t).map(p => p.id), `${teamName(t)} thắng!`);
+    },
+    val: p => (p.team ? '🔵' : '🔴') + p.score,
+    extraHud: s => `🔴 ${s.pts[0]} : ${s.pts[1]} 🔵 · ⏱ ${K.left(s, FLIMIT)}`,
+    bot(s, p) {
+      const c = K.byId(s, s.flag.by), home = p.team ? F - 20 : 20;
+      const foes = s.players.filter(q => q.team !== p.team);
+      if (c === p) {
+        // chạy về nhà, lách khỏi người đội kia gần nhất
+        const e = K.nearest(p, foes);
+        const dodge = e && K.dist(p, e) < 70 ? Math.sign(p.y - e.y || 1) * 60 : 0;
+        return K.go(p, home, clamp(p.y + dodge, 30, F - 30));
+      }
+      if (!c) return K.go(p, s.flag.x + (p.ox ??= rand(-8, 8)), s.flag.y);
+      if (c.team === p.team) {
+        // hộ tống: chắn giữa người cầm cờ và đối thủ gần nhất
+        const e = K.nearest(c, foes);
+        return e ? K.go(p, (e.x + c.x) / 2, (e.y + c.y) / 2) : K.go(p, home, c.y);
+      }
+      // đuổi theo, đoán trước hướng chạy (mỗi bot đoán một kiểu), lao tới lúc ngẫu nhiên
+      const d = K.dist(p, c), lead = (p.lead ??= rand(0, 30));
+      return K.go(p, c.x + c.in.dx * lead, c.y + c.in.dy * lead, { b: K.press(p, 'b', d < 60 && d > 25 && Math.random() < 0.15) });
+    },
+    floor(ctx, s) {
+      cue('flagtag', s.tags || 0, 'hit'); cue('flaggoal', s.goals || 0, 'win');
+      rect(ctx, 0, 0, C, F, '#7a3b3b'); rect(ctx, C, 0, C, F, '#3b4f7a');
+      rect(ctx, 0, 0, BASE, F, '#ff5a5f33'); rect(ctx, F - BASE, 0, BASE, F, '#3fa7ff33');
+      line(ctx, BASE, 0, BASE, F, '#ff5a5f', 2); line(ctx, F - BASE, 0, F - BASE, F, '#3fa7ff', 2);
+      line(ctx, C, 0, C, F, '#ffffff55', 2); ring(ctx, C, C + 10, 24, '#ffffff33', 2);
+      if (!s.flag.by) { ctx.globalAlpha = s.flag.lock > 0 ? 0.4 : 1; drawFlag(ctx, s.flag.x, s.flag.y); ctx.globalAlpha = 1; }
+    },
+    drawChar(ctx, p, me, s) {
+      ring(ctx, p.x, p.y + 11, 9, p.team ? '#3fa7ff' : '#ff5a5f', 3);
+      K.char(ctx, p, me);
+      if (s.flag.by === p.id) drawFlag(ctx, p.x + 8, p.y - 18);
+    },
+  },
+);
+function drawFlag(ctx, x, y) {
+  line(ctx, x, y + 10, x, y - 14, '#ddd', 2);
+  ctx.fillStyle = '#ffe066'; ctx.beginPath(); ctx.moveTo(x, y - 14); ctx.lineTo(x + 14, y - 9); ctx.lineTo(x, y - 4); ctx.fill();
+}
+
+export default [hill, zombie, starfall, shrink, duckRace, flag];

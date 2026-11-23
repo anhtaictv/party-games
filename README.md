@@ -1,6 +1,6 @@
 # 🎉 Party Games
 
-104 mini-game party chơi ngay trên trình duyệt, 1–8 người. Mỗi người dùng điện thoại của mình làm tay cầm, hoặc chơi với máy (bot) trên một thiết bị. Không cần cài đặt, không cần tài khoản.
+105 mini-game party chơi ngay trên trình duyệt, 1–8 người. Mỗi người dùng điện thoại của mình làm tay cầm, hoặc chơi với máy (bot) trên một thiết bị. Không cần cài đặt, không cần tài khoản.
 
 **▶ Chơi ngay:** https://anhtaictv.github.io/party-games/
 
@@ -16,7 +16,7 @@
 - **iPhone:** bấm *Chia sẻ → Thêm vào MH chính* để chơi toàn màn hình như app.
 - Nhạc nền tắt sẵn, bấm 🎵 để bật.
 
-## Danh sách game (104)
+## Danh sách game (105)
 
 | # | Game | Người chơi | Mô tả |
 |---|---|---|---|
@@ -124,6 +124,7 @@
 | 102 | Hái Sao Rơi | 1–8 | Sao và bom rơi từ trời xuống chỗ có vòng tròn. Nhặt sao ghi điểm, đứng dưới bom là bị choáng và mất 2 sao |
 | 103 | Đảo Co Lại | 2–8 | Hòn đảo nhỏ dần, rơi xuống biển là bị loại. Xô người khác ra mép, ai trụ lại cuối cùng thắng |
 | 104 | Đua Vịt | 1–8 | Bấm A và B xen kẽ thật nhanh để vịt bơi tới đích. Bấm trùng một nút hai lần là vịt chúi đầu |
+| 105 | Cướp Cờ | 2–8 | Hai đội tranh lá cờ giữa sân. Cầm cờ chạy về vạch nhà mình là ghi điểm, bị đội kia chạm vào là rơi cờ. Đội nào 3 điểm trước thắng |
 
 Luật và nút bấm của từng game hiện ngay trong app trước khi vào ván.
 

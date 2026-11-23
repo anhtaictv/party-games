@@ -355,6 +355,7 @@ const kickoff = s => {
   s.ball = { x: SW / 2, y: SH / 2, vx: 0, vy: 0 };
   s.players.forEach((p, i) => Object.assign(p, { x: side(s, p) ? SW - 70 - Math.floor(i / 2) * 40 : 70 + Math.floor(i / 2) * 40, y: SH / 2 + (i > 1 ? 50 : -20), kx: 0, ky: 0 }));
 };
+const GOLDEN = 45;
 export const soccer = K.make(
   { id: 'soccer', name: 'Bóng Đá', desc: 'Sút vào gôn đối phương, xô người để cướp bóng. 25 giây cuối bàn thắng tính gấp đôi, hòa thì đá bàn thắng vàng', help: 'Cần: chạy, chạm bóng là dắt bóng · B: sút/chuyền · X: xô', min: 2, buttons: ['B', 'X'] },
   {
@@ -384,12 +385,13 @@ export const soccer = K.make(
     },
     end(s) {
       if (s.t < 90) return;
-      if (s.goals[0] === s.goals[1]) { s.golden = true; return; }
+      // bàn thắng vàng có hạn giờ, không thì ván có thể kéo mãi
+      if (s.goals[0] === s.goals[1]) { s.golden = true; if (s.t >= 90 + GOLDEN) K.finish(s, [], 'Hoà!'); return; }
       const t = s.goals[0] > s.goals[1] ? 0 : 1;
       K.finish(s, s.players.filter(p => side(s, p) === t).map(p => p.id), `Đội ${t ? 'Phải' : 'Trái'} thắng ${s.goals[t]}-${s.goals[1 - t]}`);
     },
     val: () => '',
-    extraHud: s => `Trái ${s.goals[0]} - ${s.goals[1]} Phải · ${s.golden ? 'Bàn thắng vàng' : `⏱ ${K.left(s, 90)}${s.t > 65 ? ' x2' : ''}`}`,
+    extraHud: s => `Trái ${s.goals[0]} - ${s.goals[1]} Phải · ${s.golden ? `Bàn thắng vàng ⏱ ${K.left(s, 90 + GOLDEN)}` : `⏱ ${K.left(s, 90)}${s.t > 65 ? ' x2' : ''}`}`,
     bot(s, p) {
       const b = s.ball, gx = side(s, p) ? 0 : SW, dir = Math.sign(gx - b.x) || 1;
       const bx = b.x - dir * 16, by = b.y - ((SH / 2 - b.y) / SW) * 10;
