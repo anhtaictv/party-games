@@ -21,31 +21,31 @@
 | # | Game | Người chơi | Mô tả |
 |---|---|---|---|
 | 1 | Sumo | 2–4 | Xô đối thủ ra khỏi võ đài, người cuối cùng còn đứng thắng |
-| 2 | Sàn Sụp Ba Tầng | 1–4 | Gạch dưới chân nứt rồi vỡ, rơi xuống tầng dưới. Rơi khỏi tầng cuối cùng là thua |
-| 3 | Nhảy Laser | 1–4 | Tia laser quét qua sân, nhảy qua để không mất mạng |
-| 4 | Bóng Nảy | 1–4 | Né những quả bóng sắt nảy khắp sân, càng lúc càng nhiều |
-| 5 | Né Đèn Rọi | 1–4 | Đèn rọi lùng sục trong bóng tối, bị chiếu trúng là mất mạng |
-| 6 | Pháo Biên | 1–4 | Pháo quanh mép sân bắn thẳng vào, nhảy hoặc chạy né |
-| 7 | Mưa Đạn Cối | 1–4 | Tránh khỏi vòng đỏ, đạn cối sắp rơi xuống đó |
-| 8 | Gạch Vỡ | 1–4 | Gạch nhấp nháy đỏ sắp vỡ thành hố, đứng trên hố là mất mạng |
-| 9 | Vòng Lửa | 1–4 | Vòng lửa lan ra từ giữa sân, nhảy qua và né lửa rơi |
+| 2 | Sàn Sụp Ba Tầng | 1–8 | Gạch dưới chân nứt rồi vỡ, rơi xuống tầng dưới. Rơi khỏi tầng cuối cùng là thua |
+| 3 | Nhảy Laser | 1–8 | Tia laser quét qua sân, nhảy qua để không mất mạng |
+| 4 | Bóng Nảy | 1–8 | Né những quả bóng sắt nảy khắp sân, càng lúc càng nhiều |
+| 5 | Né Đèn Rọi | 1–8 | Đèn rọi lùng sục trong bóng tối, bị chiếu trúng là mất mạng |
+| 6 | Pháo Biên | 1–8 | Pháo quanh mép sân bắn thẳng vào, nhảy hoặc chạy né |
+| 7 | Mưa Đạn Cối | 1–8 | Tránh khỏi vòng đỏ, đạn cối sắp rơi xuống đó |
+| 8 | Gạch Vỡ | 1–8 | Gạch nhấp nháy đỏ sắp vỡ thành hố, đứng trên hố là mất mạng |
+| 9 | Vòng Lửa | 1–8 | Vòng lửa lan ra từ giữa sân, nhảy qua và né lửa rơi |
 | 10 | Đảo Dung Nham | 1–4 | Cầu lửa bay từ biển dung nham vào, nấp sau tảng đá |
-| 11 | Mưa Đạn | 1–4 | Đạn rơi từ trời, lửa chạy dọc mặt đất. Chạy né và nhảy qua lửa |
+| 11 | Mưa Đạn | 1–8 | Đạn rơi từ trời, lửa chạy dọc mặt đất. Chạy né và nhảy qua lửa |
 | 12 | Giữ Vương Miện | 2–4 | Đội vương miện càng lâu càng nhiều điểm, 10 giây cuối điểm nhân đôi |
-| 13 | Chuyền Bom | 2–4 | Húc vào người khác để chuyền bom, đừng để bom nổ trên tay mình |
+| 13 | Chuyền Bom | 2–8 | Húc vào người khác để chuyền bom, đừng để bom nổ trên tay mình |
 | 14 | Đấm Bay | 2–4 | Đấm đối thủ văng khỏi sàn. Càng bị đấm nhiều càng văng xa |
 | 15 | Sơn Sân | 1–4 | Chạy tới đâu sơn màu tới đó, ai sơn nhiều ô nhất thắng |
 | 16 | Vệt Sáng | 1–4 | Xe để lại vệt sáng phía sau, đâm vào tường hay vệt sáng là bị loại |
 | 17 | Chiêu Mộ Quân | 2–4 | Chạm vào người xám để chiêu mộ, chạm lính của người khác để cướp. Đội quân lớn nhất thắng |
 | 18 | Cá Lớn Nuốt Cá Bé | 1–4 | Ăn cá nhỏ hơn để lớn lên, tránh cá to hơn. Hết giờ ai nặng nhất thắng |
-| 19 | Lăn Cầu Tuyết | 2–4 | Lăn cho quả cầu tuyết to dần rồi húc đối thủ rơi khỏi sân băng |
-| 20 | Đèn Xanh Đèn Đỏ | 1–4 | Đèn xanh thì chạy, đèn đỏ mà còn nhúc nhích là về vạch xuất phát |
-| 21 | Lỗ Trên Tường | 1–4 | Bức tường lao tới, lách vào lỗ hổng cho kịp |
+| 19 | Lăn Cầu Tuyết | 2–8 | Lăn cho quả cầu tuyết to dần rồi húc đối thủ rơi khỏi sân băng |
+| 20 | Đèn Xanh Đèn Đỏ | 1–8 | Đèn xanh thì chạy, đèn đỏ mà còn nhúc nhích là về vạch xuất phát |
+| 21 | Lỗ Trên Tường | 1–8 | Bức tường lao tới, lách vào lỗ hổng cho kịp |
 | 22 | Xe Tăng | 1–4 | Lái xe tăng bắn đối thủ, đạn nảy được một lần. Nhiều điểm nhất thắng |
 | 23 | Trộm Trái Cây | 2–4 | Mang trái cây về nhà và trộm của nhà người khác, ai đủ 5 quả trước thắng |
 | 24 | Mùa Thu Hoạch | 1–4 | Thu hoạch rau quả mang về nhà, hết giờ ai nhiều nhất thắng |
 | 25 | Bắt Gà | 2–4 | Bắt gà chạy lung tung mang về chuồng, được trộm gà chuồng khác |
-| 26 | Chở Tiền Qua Phố | 1–4 | Lấy túi tiền ở kho, băng qua đường đầy xe về ngân hàng |
+| 26 | Chở Tiền Qua Phố | 1–8 | Lấy túi tiền ở kho, băng qua đường đầy xe về ngân hàng |
 | 27 | Cao Bồi Rút Súng | 2–4 | Chỉ được bắn khi chữ BẮN! hiện ra, bấm sớm là phạm luật. Ai được 3 điểm trước thắng |
 | 28 | Cò Quay Búa | 2–4 | Lần lượt giữ B để bóp cò, trúng ổ BỐP là bị loại. Người cuối cùng còn tỉnh thắng |
 | 29 | Bơm Bóng Bay | 1–4 | Bơm bóng thật to rồi buộc lại trước khi nổ, tổng hơi nhiều nhất thắng |
@@ -59,9 +59,9 @@
 | 37 | Kéo Co | 2–4 | Cả đội bấm B thật nhanh, kéo nút dây qua vạch bên mình là thắng |
 | 38 | Bầu Cua | 1–4 | Đặt cược vào con vật, gieo 3 xúc xắc. Trúng mấy mặt ăn bấy nhiêu lần. Sau 5 lượt ai nhiều tiền nhất thắng |
 | 39 | Phi Tiêu Xoay | 1–4 | Phóng phi tiêu vào bảng xoay, cắm trúng phi tiêu đã có thì phi tiêu mình gãy |
-| 40 | Cổng Toán | 1–4 | Chạy vào cổng có đáp án đúng trước khi cổng ập tới, sai mất 1 mạng |
-| 41 | Cổng Màu | 1–4 | Chạy vào cổng ghi đúng MÀU NỀN của ô trên cùng, đừng đọc theo chữ |
-| 42 | Chim Vỗ Cánh | 1–4 | Vỗ cánh bay qua khe giữa các ống, đụng ống hay chạm đất mất 1 mạng |
+| 40 | Cổng Toán | 1–8 | Chạy vào cổng có đáp án đúng trước khi cổng ập tới, sai mất 1 mạng |
+| 41 | Cổng Màu | 1–8 | Chạy vào cổng ghi đúng MÀU NỀN của ô trên cùng, đừng đọc theo chữ |
+| 42 | Chim Vỗ Cánh | 1–8 | Vỗ cánh bay qua khe giữa các ống, đụng ống hay chạm đất mất 1 mạng |
 | 43 | Phi Công | 1–4 | Lái máy bay xuyên qua vòng tròn, né đá. Nhiều điểm nhất thắng |
 | 44 | Né Ong | 1–4 | Nhảy qua đá lăn, cúi người né ong. Mỗi lần trúng mất 1 mạng |
 | 45 | Nhảy Dây | 1–4 | Dây quay càng lúc càng nhanh, nhảy đúng lúc dây chạm đất |
@@ -71,12 +71,12 @@
 | 49 | Nhớ Đường Tìm Kho Báu | 1–4 | Nhớ con đường vừa sáng lên, bước sai là về vạch xuất phát. Ai tới rương trước thắng |
 | 50 | Bóng Bàn | 2 | Đỡ bóng bằng vợt, đánh bằng mép vợt để bóng đi chéo. Ai được 5 điểm trước thắng |
 | 51 | Đấu Kiếm | 2 | Tiến lùi và đâm trúng đối thủ trước. Ai được 5 điểm thắng |
-| 52 | Đua Xe | 1–4 | Xe tự chạy, bạn chỉ việc lái. Đua 3 vòng, né vũng dầu |
-| 53 | Phi Đội Bắn Máy Bay | 1–4 | Bay và tự động bắn hạ máy bay địch, cuối trận có phi thuyền trùm. Nhiều điểm nhất thắng |
-| 54 | Né Phi Thuyền | 1–4 | Phi thuyền khổng lồ xả đạn, chỉ trúng buồng lái mới mất mạng. Người cuối cùng còn bay thắng |
+| 52 | Đua Xe | 1–8 | Xe tự chạy, bạn chỉ việc lái. Đua 3 vòng, né vũng dầu |
+| 53 | Phi Đội Bắn Máy Bay | 1–8 | Bay và tự động bắn hạ máy bay địch, cuối trận có phi thuyền trùm. Nhiều điểm nhất thắng |
+| 54 | Né Phi Thuyền | 1–8 | Phi thuyền khổng lồ xả đạn, chỉ trúng buồng lái mới mất mạng. Người cuối cùng còn bay thắng |
 | 55 | Pháo Binh | 2–4 | Canh góc, lực và hướng gió để bắn pháo trúng đối thủ. Người cuối cùng còn trụ thắng |
-| 56 | Chạy Gõ Chữ | 1–4 | Chạy tới từng phím trên bàn phím khổng lồ để gõ ra từ. Ai gõ xong 4 từ trước thắng |
-| 57 | Bóng Đá | 2–4 | Sút vào gôn đối phương, xô người để cướp bóng. 25 giây cuối bàn thắng tính gấp đôi, hòa thì đá bàn thắng vàng |
+| 56 | Chạy Gõ Chữ | 1–8 | Chạy tới từng phím trên bàn phím khổng lồ để gõ ra từ. Ai gõ xong 4 từ trước thắng |
+| 57 | Bóng Đá | 2–8 | Sút vào gôn đối phương, xô người để cướp bóng. 25 giây cuối bàn thắng tính gấp đôi, hòa thì đá bàn thắng vàng |
 | 58 | Bom Bong Bóng | 1–4 | Đặt bom hoặc chạm vào bong bóng để làm vỡ ghi điểm. Dính lửa bom là choáng và mất điểm |
 | 59 | Diệt Trùm | 1–4 | Cả nhóm cùng phe, đặt bom hạ trùm trong 90 giây. Bị trùm bắt thì kẹt trong bong bóng 8 giây, đồng đội chạm vào để cứu sớm |
 | 60 | Vua Bom | 2–4 | Một người làm Vua khổng lồ, những người còn lại đặt bom vào Vua. Vua trụ hết giờ là thắng |
@@ -87,10 +87,10 @@
 | 65 | Đào Vàng | 1–4 | Thả móc câu vàng và đá quý, được cướp đồ từ móc của người khác. Hết giờ nhiều điểm nhất thắng |
 | 66 | Lăn Trứng | 1–4 | Đẩy quả trứng màu của mình về tổ ở góc sân, đẩy trứng người khác đi chỗ khác |
 | 67 | Mê Cung Sương Mù | 1–4 | Tìm ngôi sao giữa mê cung đầy sương, chỉ thấy được quanh mình. Ai tới trước thắng ván |
-| 68 | Lùa Vịt | 1–4 | Cả nhóm cùng lùa vịt vào chuồng. Đi chậm thôi kẻo vịt hoảng chạy tán loạn. 22 điểm được 3 sao |
+| 68 | Lùa Vịt | 1–8 | Cả nhóm cùng lùa vịt vào chuồng. Đi chậm thôi kẻo vịt hoảng chạy tán loạn. 22 điểm được 3 sao |
 | 69 | Bắt Chó | 2–4 | Một người làm chó, những người khác đạp xe quăng xích bắt. Chó trụ được 60 giây là thắng |
 | 70 | Bốn Chân | 1–4 | Cả nhóm cùng điều khiển một con vật, mỗi người chỉ đẩy được theo hướng của mình. Nhặt sao, đụng tường hay dính bẫy là rơi sao |
-| 71 | Ai Là Người Thật | 2–4 | Người trốn trà trộn giữa đám người máy và làm nhiệm vụ ở 4 ngôi sao. Thợ săn chỉ có 3 phát, bắn nhầm máy là phí đạn |
+| 71 | Ai Là Người Thật | 2–8 | Người trốn trà trộn giữa đám người máy và làm nhiệm vụ ở 4 ngôi sao. Thợ săn chỉ có 3 phát, bắn nhầm máy là phí đạn |
 | 72 | Quán Trà Sữa | 1–4 | Nhớ đơn hàng, chạy lấy đúng topping rồi mang ra quầy. Phục vụ trước được nhiều điểm hơn. 5 đơn |
 | 73 | Buộc Dây | 4 | Hai người một đội buộc chung sợi dây thun, chạy lệch nhau quá xa là dây giật cả hai. Đội nào lên đích trước thắng |
 | 74 | Đổi Máy | 1–4 | Mỗi người lái nhân vật của người khác, cứ 10 giây đổi một lần. Sao mà nhân vật màu của a nhặt được mới tính cho a |
@@ -99,21 +99,21 @@
 | 77 | Nối Số | 1–4 | Đi qua mọi ô theo thứ tự 1, 2, 3… sao cho khớp với các số có sẵn. Giải xong trước được nhiều điểm. 3 câu đố |
 | 78 | Câu Cá | 1–4 | Thả câu, đợi cá cắn thì giật, rồi kéo ngược chiều cá vùng vẫy. Tổng cân nặng nhiều nhất thắng |
 | 79 | Chuyền Trái Cây | 1–4 | Cả nhóm đứng thành hàng, nghiêng khay để chuyền trái cây vào giỏ cuối hàng. Lăn nhanh quá là văng ra ngoài |
-| 80 | Chuyển Nhà | 1–4 | Cả nhóm khiêng đồ lên xe tải. Đồ to cần nhiều người khiêng, va mạnh vào tường là đồ bị nứt |
-| 81 | Công Viên Leo Trèo | 1–4 | Cả nhóm giúp nhau: đứng lên nút để mở cổng, đứng chồng lên nhau để lấy chìa khoá trên cao, rồi cùng qua cửa |
+| 80 | Chuyển Nhà | 1–8 | Cả nhóm khiêng đồ lên xe tải. Đồ to cần nhiều người khiêng, va mạnh vào tường là đồ bị nứt |
+| 81 | Công Viên Leo Trèo | 1–8 | Cả nhóm giúp nhau: đứng lên nút để mở cổng, đứng chồng lên nhau để lấy chìa khoá trên cao, rồi cùng qua cửa |
 | 82 | Chiếm Đất | 1–4 | Ra khỏi đất mình để lại vệt, vòng về khép kín là chiếm hết phần bên trong. Bị dẫm lên vệt là mất vệt và về nhà |
 | 83 | Cầu Băng | 1–4 | Sàn băng trơn trượt, ô nào bị dẫm hai lần là vỡ thành hố. Xô người khác trượt xuống nước, ai đứng lại cuối cùng thắng |
-| 84 | Bắt Đom Đóm | 1–4 | Sân tối om, chỉ thấy quanh mình. Đom đóm lúc sáng lúc tắt, nhớ chỗ nó vừa chớp mà chạy tới bắt. Bắt nhiều nhất thắng |
+| 84 | Bắt Đom Đóm | 1–8 | Sân tối om, chỉ thấy quanh mình. Đom đóm lúc sáng lúc tắt, nhớ chỗ nó vừa chớp mà chạy tới bắt. Bắt nhiều nhất thắng |
 | 85 | Đuổi Hình Bắt Bóng | 2–4 | Một người làm bóng ma vô hình, chỉ hiện ra khi đứng yên. Những người khác soi đèn pin tìm, soi trúng đủ lâu là bắt được. Mỗi ván đổi vai |
 | 86 | Rắn Săn Mồi | 1–4 | Ăn mồi để dài ra. Đâm đầu vào thân rắn khác là bị cắt mất nửa đuôi. Hết giờ rắn dài nhất thắng |
 | 87 | Ném Bóng Né | 2–4 | Nhặt bóng rồi ném trúng người khác để trừ mạng, bóng lăn chậm lại thì nhặt được. Ai còn mạng cuối cùng thắng |
-| 88 | Tranh Ghế | 2–4 | Nhạc chạy thì đi lòng vòng, nhạc tắt là ghế hiện ra: chạy tới chạm ghế để ngồi. Ghế luôn thiếu một cái, ai không có ghế bị loại |
-| 89 | Rồng Rắn Lên Mây | 2–4 | Một người làm thầy thuốc đi bắt khúc đuôi, cả đoàn nắm tay nhau thành con rồng: đầu dang ra che, đuôi né. Giữ được đuôi tới hết giờ là rồng thắng. Mỗi ván đổi vai |
+| 88 | Tranh Ghế | 2–8 | Nhạc chạy thì đi lòng vòng, nhạc tắt là ghế hiện ra: chạy tới chạm ghế để ngồi. Ghế luôn thiếu một cái, ai không có ghế bị loại |
+| 89 | Rồng Rắn Lên Mây | 2–8 | Một người làm thầy thuốc đi bắt khúc đuôi, cả đoàn nắm tay nhau thành con rồng: đầu dang ra che, đuôi né. Giữ được đuôi tới hết giờ là rồng thắng. Mỗi ván đổi vai |
 | 90 | Bịt Mắt Bắt Dê | 2–4 | Một người bị bịt mắt, chỉ thấy một vòng nhỏ quanh mình và nghe chuông dê kêu. Dê né cho tới hết giờ, bị chạm là bị bắt. Mỗi ván đổi vai |
 | 91 | Ô Ăn Quan | 2 | Trò dân gian 2 người: bốc quân ở một ô của mình rải từng viên. Hết quân mà cách một ô trống là ăn ô kế tiếp. Hết cả hai quan thì đếm, ai nhiều quân hơn thắng |
 | 92 | Oẳn Tù Tì | 2–4 | Oẳn tù tì ra cái gì ra cái này! Cả bàn cùng ra tay, nếu chỉ có hai kiểu thì phe thua bị loại, đủ ba kiểu hoặc giống hết thì ra lại. Còn một người là thắng |
-| 93 | Đập Chuột | 1–4 | Chuột ló lên khỏi hang, chạy búa tới đập trước người khác. Chuột vàng +3 điểm, đập nhầm bom bị trừ 2 và choáng |
-| 94 | Trốn Tìm | 2–4 | Một người nhắm mắt đếm, những người khác trốn sau thùng hoặc trong bụi. Bị thấy thì đua về nhà: người tìm chạm nhà trước là bắt được, người trốn về trước là Ù! Mỗi ván đổi vai |
+| 93 | Đập Chuột | 1–8 | Chuột ló lên khỏi hang, chạy búa tới đập trước người khác. Chuột vàng +3 điểm, đập nhầm bom bị trừ 2 và choáng |
+| 94 | Trốn Tìm | 2–8 | Một người nhắm mắt đếm, những người khác trốn sau thùng hoặc trong bụi. Bị thấy thì đua về nhà: người tìm chạm nhà trước là bắt được, người trốn về trước là Ù! Mỗi ván đổi vai |
 | 95 | Ném Ky | 1–4 | Mỗi người một đường lăn, ném 3 lượt. Canh hướng rồi canh lực cho bóng đổ nhiều ky nhất. Đổ hết 10 ky (strike) được thưởng 5 điểm |
 | 96 | Khúc Côn Cầu Bàn | 2–4 | Đánh cái đĩa trượt vào khung thành đối diện, chỉ được đứng trên nửa sân mình. 2-4 người chia đội trên dưới, đội nào 5 bàn trước thắng |
 | 97 | Bóng Chuyền Bãi Biển | 2–4 | Chạy đỡ bóng qua lưới, nhảy lên lúc bóng trên đầu là đập mạnh. Bóng rơi xuống cát bên nào thì bên kia được điểm. Đội nào 5 điểm trước thắng |

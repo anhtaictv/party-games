@@ -17,4 +17,7 @@ import sport from './sport.js';
 import eight from './eight.js';
 
 const list = [sumo, ...dodge, ...arena, ...field, ...party, ...runner, ...versus, ...bombs, ...blocks, ...misc, ...roles, ...special, ...extra, ...folk, ...sport, ...eight];
+// game sân chung chơi được tới 8 người (game có làn/khu riêng cho từng người giữ tối đa 4)
+const EIGHT = 'floors laser cannonball lights cannons mortar tiles ringfire bulletrain passbomb snowball redlight holewall cashgrab mathgates colorgates flappy kart skyshooter skydodge typing soccer ducks realone moving park fireflies chairs dragon whack hideseek'.split(' ');
+for (const g of list) if (EIGHT.includes(g.meta.id)) g.meta.max = 8;
 export const games = Object.fromEntries(list.map(g => [g.meta.id, g]));

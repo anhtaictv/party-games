@@ -260,7 +260,7 @@ export const duckHerding = K.make(
   { id: 'ducks', name: 'Lùa Vịt', desc: 'Cả nhóm cùng lùa vịt vào chuồng. Đi chậm thôi kẻo vịt hoảng chạy tán loạn. 22 điểm được 3 sao', help: 'Cần: đẩy nhẹ để đi chậm, đẩy mạnh để chạy', buttons: [] },
   {
     jump: false, speed: 140,
-    pos: (i, n) => ({ x: F / 2 + (i - (n - 1) / 2) * 60, y: 330 }),
+    pos: (i, n) => ({ x: F / 2 + (i - (n - 1) / 2) * Math.min(60, 320 / n), y: 330 }),
     init: s => { s.ducks = Array.from({ length: 14 }, () => ({ x: rand(30, F - 30), y: rand(130, F - 40), vx: 0, vy: 0, pen: false })); s.pts = 0; },
     update(s, dt, a) {
       for (const d of s.ducks) {

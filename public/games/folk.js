@@ -360,7 +360,7 @@ export const whack = K.make(
   { id: 'whack', name: 'Đập Chuột', desc: 'Chuột ló lên khỏi hang, chạy búa tới đập trước người khác. Chuột vàng +3 điểm, đập nhầm bom bị trừ 2 và choáng', help: 'Cần: di chuyển búa · B: đập', buttons: ['B'] },
   {
     jump: false, noSeparate: true, speed: 240, limit: 45, bg: '#558b2f',
-    pos: (i, n) => ({ x: F / 2 + (i - (n - 1) / 2) * 60, y: 340, cd: 0, bonk: 0 }),
+    pos: (i, n) => ({ x: F / 2 + (i - (n - 1) / 2) * Math.min(60, 320 / n), y: 340, cd: 0, bonk: 0 }),
     init(s) { s.moles = []; s.next = 0.6; s.mid = 0; },
     move(s, p, dt) {
       p.cd -= dt; p.bonk = Math.max(0, p.bonk - dt);

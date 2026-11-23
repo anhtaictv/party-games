@@ -147,7 +147,7 @@ export const skyShooter = K.make(
   { id: 'skyshooter', name: 'Phi Đội Bắn Máy Bay', desc: 'Bay và tự động bắn hạ máy bay địch, cuối trận có phi thuyền trùm. Nhiều điểm nhất thắng', help: 'Cần: bay 8 hướng (tự bắn)', buttons: [] },
   {
     jump: false, noSeparate: true, speed: 160, bounds: [14, 180, F - 14, F - 14],
-    pos: (i, n) => ({ x: F / 2 + (i - (n - 1) / 2) * 60, y: 320, fcd: 0 }),
+    pos: (i, n) => ({ x: F / 2 + (i - (n - 1) / 2) * Math.min(60, 320 / n), y: 320, fcd: 0 }),
     init: s => { s.foes = []; s.shots = []; s.ebul = []; s.next = 1; s.boss = null; },
     update(s, dt, a) {
       if (s.t > 35 && !s.boss) s.boss = { x: F / 2, y: 50, hp: 80, dir: 1, cd: 1 };
@@ -200,7 +200,7 @@ export const skyDodge = K.make(
   { id: 'skydodge', name: 'Né Phi Thuyền', desc: 'Phi thuyền khổng lồ xả đạn, chỉ trúng buồng lái mới mất mạng. Người cuối cùng còn bay thắng', help: 'Cần: bay 8 hướng', buttons: [] },
   {
     jump: false, noSeparate: true, speed: 140, bounds: [12, 110, F - 12, F - 12],
-    pos: (i, n) => ({ x: F / 2 + (i - (n - 1) / 2) * 60, y: 300 }),
+    pos: (i, n) => ({ x: F / 2 + (i - (n - 1) / 2) * Math.min(60, 320 / n), y: 300 }),
     init: s => { s.boss = { x: F / 2, y: 50, dir: 1 }; s.bul = []; s.cd = 1; s.pat = 0; s.spin = 0; },
     update(s, dt, a) {
       const b = s.boss; b.x += b.dir * 50 * dt; if (b.x < 70 || b.x > F - 70) b.dir *= -1;

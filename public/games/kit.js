@@ -436,7 +436,7 @@ export function make(meta, cfg) {
   const fw = cfg.fw ?? 360, fh = cfg.fh ?? 360, limit = cfg.limit ?? 60;
   const bounds = cfg.bounds ?? [14, 14, fw - 14, fh - 14];
   const place = s => {
-    spawn(s, cfg.pos ?? ((i, n) => ({ x: fw / 2 + (i - (n - 1) / 2) * 60, y: fh / 2 })), cfg.extra ?? {});
+    spawn(s, cfg.pos ?? ((i, n) => ({ x: fw / 2 + (i - (n - 1) / 2) * Math.min(60, 320 / n), y: fh / 2 })), cfg.extra ?? {});
     cfg.init(s);
     reset(s);
   };

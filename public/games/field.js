@@ -9,7 +9,7 @@ export const redLight = K.make(
   { id: 'redlight', name: 'Đèn Xanh Đèn Đỏ', desc: 'Đèn xanh thì chạy, đèn đỏ mà còn nhúc nhích là về vạch xuất phát', help: 'Cần: chạy, buông ra để đứng yên · B: đấm làm choáng', buttons: ['B'] },
   {
     jump: false, punch: true, speed: 75,
-    pos: (i, n) => ({ x: F / 2 + (i - (n - 1) / 2) * 60, y: START }),
+    pos: (i, n) => ({ x: F / 2 + (i - (n - 1) / 2) * Math.min(60, 320 / n), y: START }),
     init: s => { s.light = 'green'; s.lt = rand(2, 4); s.grace = 0; },
     update(s, dt, a) {
       s.lt -= dt; s.grace -= dt;
@@ -221,7 +221,7 @@ export const cashGrab = K.make(
   {
     jump: false, speed: 110,
     extra: { bag: false },
-    pos: (i, n) => ({ x: F / 2 + (i - (n - 1) / 2) * 60, y: 335 }),
+    pos: (i, n) => ({ x: F / 2 + (i - (n - 1) / 2) * Math.min(60, 320 / n), y: 335 }),
     init(s) {
       s.cars = [];
       LANES.forEach((y, l) => { const dir = l % 2 ? 1 : -1, sp = rand(60, 130); for (let k = 0; k < 3; k++) s.cars.push({ x: rand(0, F), y, dir, sp, w: rand(34, 50) }); });
