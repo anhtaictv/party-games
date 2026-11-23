@@ -1,6 +1,6 @@
 # 🎉 Party Games
 
-110 mini-game party chơi ngay trên trình duyệt, 1–8 người. Mỗi người dùng điện thoại của mình làm tay cầm, hoặc chơi với máy (bot) trên một thiết bị. Không cần cài đặt, không cần tài khoản.
+115 mini-game party chơi ngay trên trình duyệt, 1–8 người. Mỗi người dùng điện thoại của mình làm tay cầm, hoặc chơi với máy (bot) trên một thiết bị. Không cần cài đặt, không cần tài khoản.
 
 **▶ Chơi ngay:** https://anhtaictv.github.io/party-games/
 
@@ -16,7 +16,7 @@
 - **iPhone:** bấm *Chia sẻ → Thêm vào MH chính* để chơi toàn màn hình như app.
 - Nhạc nền tắt sẵn, bấm 🎵 để bật.
 
-## Danh sách game (110)
+## Danh sách game (115)
 
 | # | Game | Người chơi | Mô tả |
 |---|---|---|---|
@@ -130,6 +130,11 @@
 | 108 | Bịt Mắt Đập Niêu | 1–8 | Ai cũng bị bịt mắt, chỉ thấy quanh mình. Vòng dưới chân càng đỏ là càng gần cái niêu. Vung gậy trúng niêu được 1 điểm, vung trượt là chóng mặt, vụt trúng người khác thì họ choáng |
 | 109 | Loạn Hướng | 1–8 | Cứ 8 giây cần điều khiển lại bị xoay hoặc lật ngược, cả sân cùng bị. Nhìn bảng hướng dẫn mà nhặt sao cho nhanh. Hết giờ ai nhiều sao nhất thắng |
 | 110 | Nhảy Bao Bố | 1–8 | Thanh lực chạy lên xuống, bấm lúc thanh trong vùng xanh để nhảy, càng gần đỉnh nhảy càng xa. Bấm ngoài vùng xanh là ngã sấp mặt. Ai tới đích trước thắng |
+| 111 | Thợ Lặn Mò Ngọc | 1–8 | Lặn xuống mò ngọc, càng sâu ngọc càng quý. Phải ngoi lên mặt nước mới cất được ngọc và lấy lại dưỡng khí, hết dưỡng khí là ngất và rơi hết ngọc. Tránh sứa |
+| 112 | Bưng Mâm | 1–8 | Giữ hòn bi nằm trên mâm khi gió thổi lệch liên tục, càng về sau gió càng mạnh. Bi lăn khỏi mâm là mất mạng. Giữ bi ở giữa mâm được cộng điểm |
+| 113 | Tìm Con Lạ | 1–8 | Cả lưới toàn hình giống nhau, chỉ có một hình hơi khác. Chạy tới đứng lên hình lạ rồi bấm B, chọn sai là bị choáng. Ai tìm được 5 hình trước thắng |
+| 114 | Dừng Đồng Hồ | 1–8 | Đề bài cho một mốc giây, đồng hồ chạy 3 giây đầu rồi bị che. Đếm thầm trong đầu, bấm B đúng lúc tới mốc. Lệch dưới 0,1 giây được 5 điểm, người sát nhất được thêm 2. Sau 5 lượt ai nhiều điểm nhất thắng |
+| 115 | Rắn và Thang | 1–8 | Cả bàn gieo xúc xắc cùng lúc: xúc xắc quay, bấm B để dừng. Đứng chân thang thì leo lên, gặp đầu rắn thì tụt xuống đuôi. Ai tới đúng ô 60 trước thắng, dư thì phải lùi lại |
 
 Luật và nút bấm của từng game hiện ngay trong app trước khi vào ván.
 

@@ -2,13 +2,13 @@
 import * as K from './kit.js';
 const { rand, clamp, disc, ring, rect, text, line, panel, pick, TAU } = K;
 const F = 360, C = F / 2;
-const circle = (R = 120) => (i, n) => ({ x: C + Math.cos((i / n) * TAU - Math.PI / 2) * R, y: C + Math.sin((i / n) * TAU - Math.PI / 2) * R });
+export const circle = (R = 120) => (i, n) => ({ x: C + Math.cos((i / n) * TAU - Math.PI / 2) * R, y: C + Math.sin((i / n) * TAU - Math.PI / 2) * R });
 // âm thanh phát ở phần vẽ: đếm sự kiện trong state, số tăng thì kêu
 const heard = new Map();
-const cue = (key, n, name) => { if (heard.get(key) !== n) { if ((heard.get(key) ?? 0) < n) K.sfx(name); heard.set(key, n); } };
+export const cue = (key, n, name) => { if (heard.get(key) !== n) { if ((heard.get(key) ?? 0) < n) K.sfx(name); heard.set(key, n); } };
 const tapped = p => ['a', 'b', 'x', 'y'].find(k => p.tap[k]);
 // bot bấm một nút đúng một khung rồi nhả
-const once = (p, tag, key) => (p.sent === tag ? {} : ((p.sent = tag), { [key]: true }));
+export const once = (p, tag, key) => (p.sent === tag ? {} : ((p.sent = tag), { [key]: true }));
 const lanes = (s, top = 70) => (F - top - 10) / s.players.length;
 
 // ---------- Ông bảo ----------
