@@ -72,6 +72,22 @@ for (const g of Object.values(games)) {
   $('games').append(el);
   seen.observe(el.querySelector('canvas'));
 }
+// mở app giới thiệu ngẫu nhiên một game cho đỡ ngán phải lướt; 🎲 để đổi game khác
+function renderFeatured() {
+  const list = Object.values(games);
+  const g = list[Math.floor(Math.random() * list.length)];
+  const n = g.meta.min === g.meta.max ? g.meta.max : `${g.meta.min}–${g.meta.max}`;
+  $('featured').innerHTML = `<div class="featHead"><b>✨ Gợi ý cho bạn</b><button class="alt" id="reroll">🎲 Game khác</button></div>
+    <canvas class="thumb" id="featThumb"></canvas>
+    <b>${g.meta.name}<span class="chip">👥 ${n}</span></b><small>${g.meta.desc}</small>
+    <div class="row"><button id="featPlay">▶ Chơi ngay</button><button id="featRoom" class="alt">Tạo phòng</button></div>`;
+  thumb(g, $('featThumb'));
+  $('featPlay').onclick = () => playLocal(g);
+  $('featRoom').onclick = () => connect({ t: 'create', game: g.meta.id });
+  $('reroll').onclick = renderFeatured;
+}
+renderFeatured();
+
 // tìm game, gõ không dấu cũng được
 const plain = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/đ/g, 'd');
 $('search').oninput = () => {
@@ -186,13 +202,19 @@ const snap = () => { const o = { ...input }; for (const k in latch) o[k] = true;
 const stick = $('stick'), knob = $('knob');
 let stickId = null;
 
+const DEAD = 0.15; // vùng chết nhỏ để chạm nhẹ không bị trôi
 function moveStick(e) {
   const r = stick.getBoundingClientRect(), R = r.width / 2;
   let dx = (e.clientX - r.left - R) / R, dy = (e.clientY - r.top - R) / R;
   const l = Math.hypot(dx, dy);
-  if (l > 1) { dx /= l; dy /= l; }
-  knob.style.transform = `translate(${dx * R * 0.6}px, ${dy * R * 0.6}px)`;
-  if (l < 0.2) dx = dy = 0;
+  if (l < DEAD) { dx = dy = 0; }
+  else {
+    // remap độ nghiêng [DEAD..1] → [0..1]: không giật ở mép vùng chết, vẫn tới được tốc độ tối đa
+    const m = (Math.min(l, 1) - DEAD) / (1 - DEAD) / l;
+    dx *= m; dy *= m;
+  }
+  // núm bám đúng hướng và độ nghiêng của input (không còn lệch 0.6)
+  knob.style.transform = `translate(${dx * R}px, ${dy * R}px)`;
   input.dx = dx; input.dy = dy;
 }
 stick.onpointerdown = e => { stickId = e.pointerId; stick.setPointerCapture(e.pointerId); moveStick(e); };

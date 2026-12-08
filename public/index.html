@@ -34,6 +34,10 @@
   .card b { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
   .chip { flex: none; font-weight: 600; font-size: 11px; padding: 2px 8px; border-radius: 99px; background: #000a; }
   #games { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  #featured { outline: 1px solid #ffc93c55; }
+  .featHead { display: flex; justify-content: space-between; align-items: center; }
+  .featHead b { font-size: 13px; opacity: .75; }
+  .featHead button { flex: none; padding: 8px 12px; font-size: 13px; }
   #search { position: sticky; top: 8px; z-index: 2; backdrop-filter: blur(8px); background: #1b1f45dd; }
   @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.97); } }
   .row { display: flex; gap: 8px; }
@@ -86,12 +90,13 @@
   <div id="iosHint" hidden>📱 Chơi toàn màn hình trên iPhone: bấm nút <b>Chia sẻ</b> ⬆️ rồi chọn <b>Thêm vào MH chính</b>, sau đó mở từ biểu tượng đó.</div>
   <input id="name" placeholder="Tên của bạn" maxlength="12">
   <input id="search" placeholder="🔍 Tìm game…">
-  <div id="games"></div>
-  <div class="card">
+  <div class="card" id="joinCard">
     <b>Vào phòng của bạn bè</b>
     <div class="row"><input id="code" inputmode="numeric" placeholder="Mã phòng" maxlength="4"><button id="joinBtn">Vào</button></div>
   </div>
   <div id="msg"></div>
+  <div id="featured" class="card"></div>
+  <div id="games"></div>
 </div>
 
 <div id="lobby" class="screen" hidden>
