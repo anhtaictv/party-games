@@ -38,7 +38,13 @@
   .featHead { display: flex; justify-content: space-between; align-items: center; }
   .featHead b { font-size: 13px; opacity: .75; }
   .featHead button { flex: none; padding: 8px 12px; font-size: 13px; }
-  #search { position: sticky; top: 8px; z-index: 2; backdrop-filter: blur(8px); background: #1b1f45dd; }
+  #bar { position: sticky; top: 0; z-index: 3; margin: 0 -16px; padding: 10px 16px 8px; display: flex; flex-direction: column; gap: 8px; backdrop-filter: blur(10px); background: #141831dd; }
+  #filters, #cats { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; align-items: center; }
+  #filters::-webkit-scrollbar, #cats::-webkit-scrollbar { display: none; }
+  #filters > span { flex: none; font-size: 12px; opacity: .6; margin-right: 2px; }
+  .fchip { flex: none; padding: 6px 13px; font-size: 14px; font-weight: 700; color: #fff; background: #ffffff14; box-shadow: none; border-radius: 99px; }
+  .fchip.on { background: linear-gradient(#56b3ff, #2f8ee6); box-shadow: 0 2px 0 #1d5f9e; }
+  #noresult { text-align: center; opacity: .6; padding: 28px 8px; }
   @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.97); } }
   .row { display: flex; gap: 8px; }
   .row > * { flex: 1; }
@@ -89,13 +95,26 @@
   <button id="update" hidden>🔄 Có bản mới, bấm để tải lại</button>
   <div id="iosHint" hidden>📱 Chơi toàn màn hình trên iPhone: bấm nút <b>Chia sẻ</b> ⬆️ rồi chọn <b>Thêm vào MH chính</b>, sau đó mở từ biểu tượng đó.</div>
   <input id="name" placeholder="Tên của bạn" maxlength="12">
-  <input id="search" placeholder="🔍 Tìm game…">
   <div class="card" id="joinCard">
     <b>Vào phòng của bạn bè</b>
     <div class="row"><input id="code" inputmode="numeric" placeholder="Mã phòng" maxlength="4"><button id="joinBtn">Vào</button></div>
   </div>
   <div id="msg"></div>
+  <div id="bar">
+    <input id="search" placeholder="🔍 Tìm game…">
+    <div id="cats"></div>
+    <div id="filters">
+      <span>Mấy người?</span>
+      <button class="fchip on" data-n="0">Bất kỳ</button>
+      <button class="fchip" data-n="1">1</button>
+      <button class="fchip" data-n="2">2</button>
+      <button class="fchip" data-n="3">3</button>
+      <button class="fchip" data-n="4">4</button>
+      <button class="fchip" data-n="5">5+</button>
+    </div>
+  </div>
   <div id="featured" class="card"></div>
+  <div id="noresult" hidden>Không có game nào phù hợp. Thử bỏ bớt bộ lọc.</div>
   <div id="games"></div>
 </div>
 

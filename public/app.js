@@ -1,4 +1,4 @@
-import { games } from './games/index.js';
+import { games, categories } from './games/index.js';
 import { patch } from './delta.js';
 import { COLORS, fxReset, sound, setSound, sfx, unlockAudio, music, setMusic, musicMode } from './games/kit.js';
 
@@ -64,6 +64,7 @@ for (const g of Object.values(games)) {
   const el = document.createElement('div');
   el.className = 'card';
   const n = g.meta.min === g.meta.max ? g.meta.max : `${g.meta.min}–${g.meta.max}`;
+  el.dataset.min = g.meta.min; el.dataset.max = g.meta.max; el.dataset.cat = g.meta.cat;
   el.innerHTML = `<canvas class="thumb" data-id="${g.meta.id}"></canvas>
     <b>${g.meta.name}<span class="chip">👥 ${n}</span></b><small>${g.meta.desc}</small>
     <div class="row"><button data-a="bot">▶ Chơi</button><button data-a="room" class="alt">Phòng</button></div>`;
@@ -88,12 +89,42 @@ function renderFeatured() {
 }
 renderFeatured();
 
-// tìm game, gõ không dấu cũng được
+// tìm game (gõ không dấu cũng được) + lọc theo số người chơi
 const plain = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/đ/g, 'd');
-$('search').oninput = () => {
+let fcount = 0; // 0 = bất kỳ, 1–4 = đúng số đó, 5 = từ 5 người trở lên
+let fcat = '';  // '' = tất cả thể loại
+function applyFilter() {
   const q = plain($('search').value);
-  [...$('games').children].forEach(el => (el.hidden = !plain(el.textContent).includes(q)));
+  let shown = 0;
+  for (const el of $('games').children) {
+    const min = +el.dataset.min, max = +el.dataset.max;
+    const okN = !fcount || (fcount < 5 ? min <= fcount && fcount <= max : max >= 5);
+    const okC = !fcat || el.dataset.cat === fcat;
+    const okQ = !q || plain(el.textContent).includes(q);
+    el.hidden = !(okN && okC && okQ);
+    if (!el.hidden) shown++;
+  }
+  $('featured').hidden = !!(q || fcount || fcat); // đang lọc thì ẩn gợi ý để kết quả gọn
+  $('noresult').hidden = shown > 0;
+}
+$('search').oninput = applyFilter;
+// chip chọn-một cho một hàng lọc: cập nhật biến rồi lọc lại
+const chipRow = (row, pick) => (row.onclick = e => {
+  const b = e.target.closest('.fchip');
+  if (!b) return;
+  pick(b);
+  row.querySelectorAll('.fchip').forEach(c => c.classList.toggle('on', c === b));
+  applyFilter();
+});
+chipRow($('filters'), b => (fcount = +b.dataset.n));
+// hàng thể loại dựng từ danh sách trong games/index.js
+const mkChip = (cat, label, on) => {
+  const b = document.createElement('button');
+  b.className = 'fchip' + (on ? ' on' : ''); b.dataset.cat = cat; b.textContent = label;
+  return b;
 };
+$('cats').append(mkChip('', 'Tất cả', true), ...categories.map(([id, label]) => mkChip(id, label)));
+chipRow($('cats'), b => (fcat = b.dataset.cat));
 $('joinBtn').onclick = () => connect({ t: 'join', code: $('code').value.trim() });
 
 function playLocal(g) {

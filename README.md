@@ -1,14 +1,15 @@
 # 🎉 Party Games
 
-115 mini-game party chơi ngay trên trình duyệt, 1–8 người. Mỗi người dùng điện thoại của mình làm tay cầm, hoặc chơi với máy (bot) trên một thiết bị. Không cần cài đặt, không cần tài khoản.
+118 mini-game party chơi ngay trên trình duyệt, 1–8 người. Mỗi người dùng điện thoại của mình làm tay cầm, hoặc chơi với máy (bot) trên một thiết bị. Không cần cài đặt, không cần tài khoản.
 
 **▶ Chơi ngay:** https://anhtaictv.github.io/party-games/
 
 ## Cách chơi
 
 1. Mở link trên, nhập tên.
-2. **Chơi với máy:** chọn game, bấm **▶ Chơi**. Các chỗ còn lại do máy chơi.
-3. **Chơi cùng bạn bè:** chọn game, bấm **Phòng** để tạo phòng, đọc mã 4 số cho bạn. Bạn bè mở cùng link, nhập mã để vào. Tối đa 4 người (8 người ở các game ghi 👥 tới 8), chủ phòng có thể thêm máy cho đủ chỗ.
+2. **Tìm game:** gõ tên vào ô tìm kiếm, lọc theo **số người chơi** (1–5+) và **thể loại** (🏃 Né tránh · 🥊 Đối kháng · 🎯 Thu thập & Đua · ⚽ Khéo tay · 🧠 Trí tuệ & Phản xạ · 🤝 Cùng phe & Tiệc). Các bộ lọc kết hợp với nhau.
+3. **Chơi với máy:** chọn game, bấm **▶ Chơi**. Các chỗ còn lại do máy chơi.
+4. **Chơi cùng bạn bè:** chọn game, bấm **Phòng** để tạo phòng, đọc mã 4 số cho bạn. Bạn bè mở cùng link, nhập mã để vào. Tối đa 4 người (8 người ở các game ghi 👥 tới 8), chủ phòng có thể thêm máy cho đủ chỗ.
 
 Điều khiển:
 - **Điện thoại:** cần điều khiển ảo bên trái, nút A/B/X/Y bên phải. Xoay ngang để chơi toàn màn hình.
