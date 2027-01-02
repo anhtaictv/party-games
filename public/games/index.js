@@ -36,10 +36,10 @@ export const categories = [
   ['party', '🤝 Cùng phe & Tiệc'],
 ];
 const CAT = {
-  dodge: 'floors laser cannonball lights cannons mortar tiles ringfire lava bulletrain trails holewall flappy pilots bees runforit skyshooter skydodge icebridge shrink scramble',
-  fight: 'sumo crown passbomb brawl snowball tanks bombking bombkick dodgeball hill',
+  dodge: 'floors laser cannonball lights cannons mortar tiles ringfire lava bulletrain trails holewall flappy pilots bees runforit skyshooter skydodge icebridge scramble',
+  fight: 'sumo crown passbomb brawl snowball tanks bombking bombkick dodgeball hill fencing artillery shrink',
   collect: 'paint army bigfish fruitthief harvest chicken cashgrab goldrush eggroll landgrab fireflies snake starfall diver kart bombfrenzy',
-  skill: 'balloon targets baseball boxstack tug darts jumprope rowing pong fencing artillery typing soccer pool doodle fishing whack bowling airhockey volley curling hoops drums sackrace tray duckrace keepup',
+  skill: 'balloon targets baseball boxstack tug darts jumprope rowing pong typing soccer pool doodle fishing whack bowling airhockey volley curling hoops drums sackrace tray duckrace keepup',
   brain: 'cowboys bonk memory count baucua mathgates colorgates glass treasure blockrace maze bubbletea numberpath oanquan rps oddone stopwatch ladders',
   party: 'redlight passpop splitsteal bossblast superblocks ducks dog fourlegs realone tied padswap safe relay moving park ghost chairs dragon blindgoat hideseek flag zombie simon potsmash tailtag colorfloor',
 };
